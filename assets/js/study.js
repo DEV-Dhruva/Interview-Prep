@@ -12,7 +12,8 @@
   const search = document.getElementById("study-search");
   const results = document.getElementById("study-results");
   const progress = document.getElementById("study-progress");
-  const progressCount = document.getElementById("study-progress-count");`r`n  const topButton = document.getElementById("study-top");
+  const progressCount = document.getElementById("study-progress-count");
+  const topButton = document.getElementById("study-top");
   const entries = [];
   const ids = new Set();
   const slugify = (text) => text.toLocaleLowerCase().normalize("NFKD")
@@ -121,6 +122,16 @@
   });
   updateProgress();
 
+  if (topButton) {
+    const updateTopButton = () => { topButton.hidden = window.scrollY < 450; };
+    window.addEventListener("scroll", updateTopButton, { passive: true });
+    updateTopButton();
+    topButton.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
   function filterEntries() {
     const query = search.value.trim().toLocaleLowerCase();
     let visible = 0;
@@ -150,6 +161,7 @@
     });
   }
 })();
+
 
 
 
