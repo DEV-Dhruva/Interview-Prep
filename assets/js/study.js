@@ -2,10 +2,6 @@
   const shell = document.querySelector(".study-layout");
   if (!shell) return;
 
-  const studyStylesheet = document.createElement("link");
-  studyStylesheet.rel = "stylesheet";
-  studyStylesheet.href = shell.dataset.studyCss;
-  document.head.append(studyStylesheet);
 
   const content = document.getElementById("study-content");
   const toc = document.getElementById("study-toc-list");
@@ -161,6 +157,7 @@
     });
   }
 })();
+
 
 
 
