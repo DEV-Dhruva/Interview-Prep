@@ -1,0 +1,25 @@
+﻿---
+layout: default
+---
+<div class="study-layout" data-mode="{{ page.study_mode | default: 'qa' }}" data-study-css="{{ '/assets/css/study.css' | relative_url }}">
+  <aside class="study-sidebar" aria-label="Question tools and page contents">
+    <a class="study-back" href="{{ '/' | relative_url }}">← Back to topics</a>
+    <label class="study-search-label" for="study-search">Find a question</label>
+    <input id="study-search" class="study-search" type="search" placeholder="Search this page…" autocomplete="off">
+    <p id="study-results" class="study-results" aria-live="polite"></p>
+    {% if page.study_mode == 'qa' %}
+    <button id="toggle-all-answers" class="study-button" type="button" aria-pressed="false">Hide all answers</button>
+    {% endif %}
+    <div class="study-progress-wrap">
+      <div class="study-progress-label"><span>Reviewed</span><span id="study-progress-count">0 / 0</span></div>
+      <progress id="study-progress" value="0" max="1" aria-label="Questions reviewed"></progress>
+    </div>
+    <nav class="study-toc" aria-label="Contents">
+      <h2>On this page</h2>
+      <ol id="study-toc-list"></ol>
+    </nav>
+  </aside>
+  <div class="study-reading" id="study-content">{{ content }}</div>
+</div>
+<script src="{{ '/assets/js/study.js' | relative_url }}" defer></script>
+

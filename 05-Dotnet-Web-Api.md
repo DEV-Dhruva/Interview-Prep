@@ -1,5 +1,6 @@
 ﻿---
-layout: default
+layout: study
+study_mode: qa
 title: 'Web API and REST API'
 ---
 
@@ -2464,4 +2465,6 @@ Retrying without an idempotency mechanism could result in duplicate payments.
 For operations that change data, use idempotency keys or another appropriate deduplication strategy.
 
 **Interview Answer:** We handle API failures using timeouts, retry policies, exponential backoff, and circuit breakers. These techniques improve reliability when communicating with external services.
+
+
 

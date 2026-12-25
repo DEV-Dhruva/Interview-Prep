@@ -1,5 +1,6 @@
 ﻿---
-layout: default
+layout: study
+study_mode: qa
 title: 'C# Coding Questions'
 ---
 
@@ -464,6 +465,8 @@ Sum = N * (N + 1) / 2
 **Interview tip:** This solution assumes the array contains distinct numbers from 1 to N, with exactly one number missing. Using `long` helps avoid integer overflow in the sum calculation.
 
 ---
+
+
 
 
 

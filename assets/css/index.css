@@ -1,0 +1,149 @@
+﻿:root {
+      color-scheme: light dark;
+      --page: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #586579;
+      --accent: #2457d6;
+      --border: #dce3ee;
+      --soon: #eef2f8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #101622;
+        --surface: #182131;
+        --ink: #eef3fc;
+        --muted: #b3bfd1;
+        --accent: #9bb7ff;
+        --border: #303d51;
+        --soon: #222e40;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100% - 32px, 960px);
+      margin: 0 auto;
+      padding: 64px 0 48px;
+    }
+
+    .intro {
+      margin-bottom: 38px;
+      padding: clamp(26px, 5vw, 46px);
+      overflow: hidden;
+      border: 1px solid #2c4b8b;
+      border-radius: 20px;
+      background: linear-gradient(125deg, #14284f, #2457a6 68%, #3978cb);
+      color: #ffffff;
+      box-shadow: 0 16px 40px rgb(24 52 99 / 18%);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #c9d9ff;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .byline {
+      display: inline-block;
+      margin: 14px 0 0;
+      color: #e0eaff;
+      white-space: nowrap;
+    }
+    .summary { max-width: 650px; margin: 14px 0 0; color: #e0eaff; }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) auto;
+      align-items: end;
+      gap: 14px;
+      margin: 0 0 10px;
+    }
+    .search-label { display: block; }
+    .search-label span { display: block; margin-bottom: 6px; color: var(--muted); font-size: .88rem; font-weight: 650; }
+    .search-input {
+      width: 100%; min-height: 46px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 11px;
+      background: var(--surface); color: var(--ink); font: inherit;
+    }
+    .search-input:focus-visible, .filter-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-button {
+      min-height: 42px; padding: 8px 13px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--surface); color: var(--ink);
+      font: inherit; font-size: .88rem; cursor: pointer;
+    }
+    .filter-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .results { min-height: 1.5em; margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+    .card[hidden] { display: none; }
+    .card {
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgb(25 45 80 / 10%);
+    }
+
+    a.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card h3 { margin: 0; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .open { color: var(--accent); font-size: .9rem; font-weight: 650; }
+    .planned { background: var(--soon); }
+    .badge {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--page);
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    footer { margin-top: 32px; color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 640px) {
+      main { padding-top: 28px; }
+      .tools { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+
