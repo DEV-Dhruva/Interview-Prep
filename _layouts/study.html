@@ -2,6 +2,7 @@
 layout: default
 ---
 <div class="study-layout" id="study-layout" data-mode="{{ page.study_mode | default: 'qa' }}">
+  <button id="study-sidebar-toggle" class="study-sidebar-toggle" type="button" aria-controls="study-sidebar" aria-expanded="true">Hide question menu</button>
   <aside class="study-sidebar" id="study-sidebar" aria-label="Question navigation">
     <a class="study-back" href="{{ '/' | relative_url }}">← Topics</a>
     <div class="study-progress-wrap">
@@ -15,10 +16,8 @@ layout: default
   </aside>
   <div class="study-main">
     <div class="study-toolbar">
-      <button id="study-sidebar-toggle" class="study-sidebar-toggle" type="button" aria-controls="study-sidebar" aria-expanded="true">Hide question menu</button>
       <div class="study-search-box">
-        <label class="study-search-label" for="study-search">Find a question</label>
-        <input id="study-search" class="study-search" type="search" placeholder="Search this page…" autocomplete="off">
+        <input id="study-search" class="study-search" type="search" aria-label="Search questions" placeholder="Search this page…" autocomplete="off">
         <p id="study-results" class="study-results" aria-live="polite"></p>
       </div>
       {% if page.study_mode == 'qa' %}
