@@ -1,3 +1,8 @@
+﻿---
+layout: default
+title: 'Web API and REST API'
+---
+
 # Dotnet Web API and REST API
 
 ## 1. What is a Web API?
@@ -27,7 +32,7 @@ Response:
 ]
 ```
 
-### C# Example – ASP.NET Core
+### C# Example â€“ ASP.NET Core
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -1216,7 +1221,7 @@ If the token is valid, the request proceeds to the endpoint.
 
 Otherwise, the API returns an authentication error, commonly 401 Unauthorized.
 
-### C# Example – JWT Configuration
+### C# Example â€“ JWT Configuration
 
 Install the package:
 
@@ -1318,7 +1323,7 @@ This reduces persistent exposure but the token is lost when the application relo
 
 Local Storage is accessible to JavaScript. If an attacker exploits an XSS vulnerability, tokens stored there can be stolen.
 
-### C# Example – Cookie Configuration
+### C# Example â€“ Cookie Configuration
 
 ```csharp
 Response.Cookies.Append(
@@ -1891,7 +1896,7 @@ GET /api/employees/{id}
 
 It also shows parameters and response information.
 
-### C# Example – ASP.NET Core
+### C# Example â€“ ASP.NET Core
 
 Install:
 
@@ -1984,7 +1989,7 @@ URL:
 https://localhost:7001/api/employees
 ```
 
-Select Body → raw → JSON.
+Select Body â†’ raw â†’ JSON.
 
 Request:
 
@@ -2120,7 +2125,7 @@ If the client exceeds the limit, the API can return:
 - Improve API availability.
 - Protect against certain denial-of-service patterns.
 
-### C# Example – ASP.NET Core Rate Limiting
+### C# Example â€“ ASP.NET Core Rate Limiting
 
 In Program.cs:
 
@@ -2459,3 +2464,4 @@ Retrying without an idempotency mechanism could result in duplicate payments.
 For operations that change data, use idempotency keys or another appropriate deduplication strategy.
 
 **Interview Answer:** We handle API failures using timeouts, retry policies, exponential backoff, and circuit breakers. These techniques improve reliability when communicating with external services.
+

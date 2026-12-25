@@ -1,3 +1,8 @@
+﻿---
+layout: default
+title: 'C# Coding Questions'
+---
+
  # C# Coding Questions
 
 ## 1. Reverse a string without using the built-in Reverse method
@@ -459,5 +464,7 @@ Sum = N * (N + 1) / 2
 **Interview tip:** This solution assumes the array contains distinct numbers from 1 to N, with exactly one number missing. Using `long` helps avoid integer overflow in the sum calculation.
 
 ---
+
+
 
 

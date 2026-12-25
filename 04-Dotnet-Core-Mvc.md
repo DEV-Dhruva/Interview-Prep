@@ -1,3 +1,8 @@
+﻿---
+layout: default
+title: 'ASP.NET Core and ASP.NET MVC'
+---
+
 # ASP.NET Core / ASP.NET MVC
 
 ## 1. What is ASP.NET Core?
@@ -3316,3 +3321,5 @@ Authentication middleware must generally execute before authorization middleware
 **Interview Answer:** Authentication verifies the identity of a user, whereas Authorization determines whether that user has permission to access a particular resource. Authentication answers "Who are you?" and Authorization answers "What are you allowed to access?"
 
 ---
+
+

@@ -1,3 +1,8 @@
+﻿---
+layout: default
+title: '.NET Full Stack Developer Interview Question Bank'
+---
+
 # .NET Full Stack Developer Interview Question Bank
 
 **Candidate profile:** 2.5+ years of experience\
@@ -791,3 +796,4 @@ because these are specific achievements listed on your resume.
 **Important:** Use real project details when answering. Do not invent
 performance metrics, user counts, architecture decisions, or
 implementation details that you cannot explain.
+

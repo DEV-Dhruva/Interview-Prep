@@ -1,3 +1,8 @@
+﻿---
+layout: default
+title: 'OOP Concepts and SOLID Principles in C#'
+---
+
 # OOP Concepts and SOLID Principles in C#
 
 ## 1. What are the four pillars of OOP?
@@ -1397,3 +1402,4 @@ Here, Order creates and manages its OrderItem objects.
 | UML notation | Simple line | Hollow diamond | Filled diamond |
 
 **Important:** Composition represents lifecycle ownership in the domain model. The actual destruction of objects depends on the programming language and memory management mechanism.
+
