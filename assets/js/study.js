@@ -10,6 +10,19 @@
   const progress = document.getElementById("study-progress");
   const progressCount = document.getElementById("study-progress-count");
   const topButton = document.getElementById("study-top");
+  const layout = document.getElementById("study-layout");
+  const sidebar = document.getElementById("study-sidebar");
+  const sidebarToggle = document.getElementById("study-sidebar-toggle");
+  const mobileLayout = window.matchMedia("(max-width: 900px)");
+  const setSidebarOpen = (open) => {
+    sidebar.hidden = !open;
+    layout.classList.toggle("sidebar-closed", !open);
+    sidebarToggle.setAttribute("aria-expanded", String(open));
+    sidebarToggle.textContent = open ? "Hide question menu" : "Show question menu";
+  };
+  setSidebarOpen(!mobileLayout.matches);
+  sidebarToggle.addEventListener("click", () => setSidebarOpen(sidebar.hidden));
+  mobileLayout.addEventListener("change", (event) => setSidebarOpen(!event.matches));
   const entries = [];
   const ids = new Set();
   const slugify = (text) => text.toLocaleLowerCase().normalize("NFKD")
@@ -157,6 +170,7 @@
     });
   }
 })();
+
 
 
 
