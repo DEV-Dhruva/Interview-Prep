@@ -70,6 +70,29 @@
     link.href = `#${id}`;
     link.textContent = heading.textContent.trim();
     item.append(link);
+    if (shell.dataset.mode === "sections") {
+      const questions = answer.querySelectorAll("ol > li");
+      if (questions.length) {
+        const details = document.createElement("details");
+        details.className = "study-toc-questions";
+        details.open = entries.length === 0;
+        const summary = document.createElement("summary");
+        summary.textContent = `Questions (${questions.length})`;
+        const questionList = document.createElement("ol");
+        questions.forEach((question, questionIndex) => {
+          const questionId = `${id}-question-${questionIndex + 1}`;
+          question.id = questionId;
+          const questionItem = document.createElement("li");
+          const questionLink = document.createElement("a");
+          questionLink.href = `#${questionId}`;
+          questionLink.textContent = `Q${questionIndex + 1}: ${question.textContent.trim()}`;
+          questionItem.append(questionLink);
+          questionList.append(questionItem);
+        });
+        details.append(summary, questionList);
+        item.append(details);
+      }
+    }
     toc.append(item);
     entries.push({ entry, item, review });
   });
@@ -127,3 +150,6 @@
     });
   }
 })();
+
+
+
