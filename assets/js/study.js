@@ -12,7 +12,7 @@
   const search = document.getElementById("study-search");
   const results = document.getElementById("study-results");
   const progress = document.getElementById("study-progress");
-  const progressCount = document.getElementById("study-progress-count");
+  const progressCount = document.getElementById("study-progress-count");`r`n  const topButton = document.getElementById("study-top");
   const entries = [];
   const ids = new Set();
   const slugify = (text) => text.toLocaleLowerCase().normalize("NFKD")
@@ -150,6 +150,7 @@
     });
   }
 })();
+
 
 
 
