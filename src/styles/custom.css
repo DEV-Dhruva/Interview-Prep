@@ -249,3 +249,7 @@
     transform: none;
   }
 }
+
+.home-topics-title {
+  margin-top: 0;
+}
