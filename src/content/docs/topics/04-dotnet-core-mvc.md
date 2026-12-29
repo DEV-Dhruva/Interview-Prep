@@ -1,12 +1,8 @@
-﻿---
-layout: study
-study_mode: qa
+---
 title: 'ASP.NET Core and ASP.NET MVC'
 ---
 
-# ASP.NET Core / ASP.NET MVC
-
-## 1. What is ASP.NET Core?
+## 1. What is ASP.NET Core? <span class="study-question-id" data-study-id="mvc-001" aria-hidden="true"></span>
 
 **ASP.NET Core** is an open-source, cross-platform, high-performance web development framework developed by Microsoft.
 
@@ -47,7 +43,7 @@ app.Run();
 
 ---
 
-## 2. What is the difference between ASP.NET MVC and ASP.NET Core MVC?
+## 2. What is the difference between ASP.NET MVC and ASP.NET Core MVC? <span class="study-question-id" data-study-id="mvc-002" aria-hidden="true"></span>
 
 ASP.NET MVC is based on the traditional .NET Framework, whereas ASP.NET Core MVC is based on the modern .NET platform.
 
@@ -96,7 +92,7 @@ public class HomeController : Controller
 
 ---
 
-## 3. Explain the ASP.NET Core Request Pipeline.
+## 3. Explain the ASP.NET Core Request Pipeline. <span class="study-question-id" data-study-id="mvc-003" aria-hidden="true"></span>
 
 The **ASP.NET Core request pipeline** is the sequence of middleware components through which an HTTP request passes before generating an HTTP response.
 
@@ -205,7 +201,7 @@ After Middleware 1
 
 ---
 
-## 4. What is Middleware?
+## 4. What is Middleware? <span class="study-question-id" data-study-id="mvc-004" aria-hidden="true"></span>
 
 **Middleware** is a software component in ASP.NET Core that handles HTTP requests and responses.
 
@@ -259,7 +255,7 @@ Here:
 
 ---
 
-## 5. How do you create Custom Middleware?
+## 5. How do you create Custom Middleware? <span class="study-question-id" data-study-id="mvc-005" aria-hidden="true"></span>
 
 Custom middleware is middleware created by developers to implement application-specific functionality.
 
@@ -349,7 +345,7 @@ Request completed: /
 
 ---
 
-## 6. What is the difference between Middleware and Filters?
+## 6. What is the difference between Middleware and Filters? <span class="study-question-id" data-study-id="mvc-006" aria-hidden="true"></span>
 
 Both middleware and filters are used to execute common logic, but they work at different levels of the ASP.NET Core application.
 
@@ -424,7 +420,7 @@ builder.Services.AddControllersWithViews(options =>
 
 ---
 
-## 7. What is Dependency Injection in ASP.NET Core?
+## 7. What is Dependency Injection in ASP.NET Core? <span class="study-question-id" data-study-id="mvc-007" aria-hidden="true"></span>
 
 **Dependency Injection (DI)** is a design pattern used to achieve loose coupling between classes.
 
@@ -525,7 +521,7 @@ Now ASP.NET Core automatically creates and provides the required `UserService` o
 
 ---
 
-## 8. What are the three DI lifetimes: Transient, Scoped, and Singleton?
+## 8. What are the three DI lifetimes: Transient, Scoped, and Singleton? <span class="study-question-id" data-study-id="mvc-008" aria-hidden="true"></span>
 
 ASP.NET Core provides three main dependency injection service lifetimes.
 
@@ -608,7 +604,7 @@ builder.Services.AddSingleton<SingletonService>();
 
 ---
 
-## 9. What is the difference between AddTransient, AddScoped, and AddSingleton?
+## 9. What is the difference between AddTransient, AddScoped, and AddSingleton? <span class="study-question-id" data-study-id="mvc-009" aria-hidden="true"></span>
 
 These three methods register services in the ASP.NET Core dependency injection container, but they differ in how instances are created and reused.
 
@@ -710,7 +706,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 ---
 
-## 10. What happens if you inject a Scoped service into a Singleton?
+## 10. What happens if you inject a Scoped service into a Singleton? <span class="study-question-id" data-study-id="mvc-010" aria-hidden="true"></span>
 
 Injecting a Scoped service directly into a Singleton service is generally not recommended because it creates a lifetime mismatch.
 
@@ -757,8 +753,7 @@ public class MySingletonService
 }
 ```
 
-### What Happens?
-
+### What Happens? <span class="study-question-id" data-study-id="mvc-011" aria-hidden="true"></span>
 When ASP.NET Core attempts to create `MySingletonService`, it also tries to resolve the scoped `IUserService`.
 
 With scope validation enabled, the application throws an exception similar to:
@@ -778,8 +773,7 @@ This causes the scoped service to behave like a long-lived dependency, which can
 3. Thread-safety problems.
 4. Memory and resource management issues.
 
-### How to Solve This Problem?
-
+### How to Solve This Problem? <span class="study-question-id" data-study-id="mvc-012" aria-hidden="true"></span>
 **Solution 1: Use IServiceScopeFactory**
 
 Instead of directly injecting a scoped service, inject `IServiceScopeFactory` into the Singleton.
@@ -842,7 +836,7 @@ A Singleton should not directly depend on a Scoped service. If a Singleton needs
 
 ---
 
-## 11. What is the Program.cs file?
+## 11. What is the Program.cs file? <span class="study-question-id" data-study-id="mvc-013" aria-hidden="true"></span>
 
 **Program.cs** is the entry point of an ASP.NET Core application.
 
@@ -910,7 +904,7 @@ Program.cs is the entry point of an ASP.NET Core application. It is used to conf
 
 ---
 
-## 12. What was Startup.cs used for in older ASP.NET Core versions?
+## 12. What was Startup.cs used for in older ASP.NET Core versions? <span class="study-question-id" data-study-id="mvc-014" aria-hidden="true"></span>
 
 **Startup.cs** was used in older ASP.NET Core versions to configure application services and the HTTP request pipeline.
 
@@ -981,8 +975,7 @@ public void Configure(IApplicationBuilder app,
 | Exists in both older and modern versions | Commonly used in older ASP.NET Core hosting models |
 | Modern versions contain most startup configuration directly | Used separate ConfigureServices() and Configure() methods |
 
-### What Changed in .NET 6?
-
+### What Changed in .NET 6? <span class="study-question-id" data-study-id="mvc-015" aria-hidden="true"></span>
 Starting with .NET 6, ASP.NET Core introduced the minimal hosting model.
 
 The responsibilities of Startup.cs can now be handled directly in Program.cs.
@@ -993,7 +986,7 @@ Startup.cs was used in older ASP.NET Core versions to configure application serv
 
 ---
 
-## 13. What is Routing in ASP.NET Core?
+## 13. What is Routing in ASP.NET Core? <span class="study-question-id" data-study-id="mvc-016" aria-hidden="true"></span>
 
 **Routing** is the process of matching an incoming HTTP request URL to a specific controller action or endpoint.
 
@@ -1058,7 +1051,7 @@ Routing is the mechanism that maps incoming HTTP requests to the appropriate con
 
 ---
 
-## 14. What is Attribute Routing?
+## 14. What is Attribute Routing? <span class="study-question-id" data-study-id="mvc-017" aria-hidden="true"></span>
 
 **Attribute Routing** is a routing technique in which we define routes directly on controllers and action methods using attributes.
 
@@ -1123,7 +1116,7 @@ Attribute routing allows us to define URL patterns directly on controllers and a
 
 ---
 
-## 15. What is Conventional Routing?
+## 15. What is Conventional Routing? <span class="study-question-id" data-study-id="mvc-018" aria-hidden="true"></span>
 
 **Conventional Routing** is a routing technique in which we define a common URL pattern centrally, usually in Program.cs.
 
@@ -1194,7 +1187,7 @@ Conventional routing defines a common URL pattern in Program.cs using MapControl
 
 ---
 
-## 16. What is Model Binding?
+## 16. What is Model Binding? <span class="study-question-id" data-study-id="mvc-019" aria-hidden="true"></span>
 
 **Model Binding** is the process of automatically mapping incoming HTTP request data to action method parameters or model properties.
 
@@ -1303,7 +1296,7 @@ Model Binding is the process of automatically mapping incoming HTTP request data
 
 ---
 
-## 17. What is Model Validation?
+## 17. What is Model Validation? <span class="study-question-id" data-study-id="mvc-020" aria-hidden="true"></span>
 
 **Model Validation** is the process of checking whether the data received from the user satisfies the defined validation rules.
 
@@ -1361,8 +1354,7 @@ public IActionResult Create(Student student)
 | [MinLength] | Specifies minimum length |
 | [MaxLength] | Specifies maximum length |
 
-### How Does Model Validation Work?
-
+### How Does Model Validation Work? <span class="study-question-id" data-study-id="mvc-021" aria-hidden="true"></span>
 1. User submits data.
 2. ASP.NET Core performs model binding.
 3. Validation rules are executed.
@@ -1398,7 +1390,7 @@ Model Validation checks whether incoming model data satisfies defined validation
 
 ---
 
-## 18. What are Data Annotations?
+## 18. What are Data Annotations? <span class="study-question-id" data-study-id="mvc-022" aria-hidden="true"></span>
 
 **Data Annotations** are attributes used to define validation rules and metadata on model properties.
 
@@ -1496,7 +1488,7 @@ Data Annotations are attributes used to define validation rules and metadata on 
 
 ---
 
-## 19. What is IActionResult?
+## 19. What is IActionResult? <span class="study-question-id" data-study-id="mvc-023" aria-hidden="true"></span>
 
 **IActionResult** is an interface in ASP.NET Core MVC that represents the result of an action method.
 
@@ -1559,7 +1551,7 @@ IActionResult is an interface used as the return type of controller action metho
 
 ---
 
-## 20. What is the difference between IActionResult and ActionResult?
+## 20. What is the difference between IActionResult and ActionResult? <span class="study-question-id" data-study-id="mvc-024" aria-hidden="true"></span>
 
 Both are used as return types for ASP.NET Core MVC action methods, but they have different characteristics.
 
@@ -1635,8 +1627,7 @@ public ActionResult<User> GetUser(int id)
 | Commonly used for flexible action responses | Can be used as a controller action return type |
 | Does not provide a strongly typed response body | ActionResult<T> supports strongly typed responses |
 
-### When Should We Use Them?
-
+### When Should We Use Them? <span class="study-question-id" data-study-id="mvc-025" aria-hidden="true"></span>
 - Use IActionResult when an action may return different types of responses.
 - Use ActionResult for MVC actions returning action results.
 - Use ActionResult<T> when building APIs that return a specific model along with possible HTTP error results.
@@ -1647,7 +1638,7 @@ IActionResult is an interface, whereas ActionResult is an abstract class that im
 
 ---
 
-## 21. What is the difference between ViewBag, ViewData, and TempData?
+## 21. What is the difference between ViewBag, ViewData, and TempData? <span class="study-question-id" data-study-id="mvc-026" aria-hidden="true"></span>
 
 ViewBag, ViewData, and TempData are used to transfer data between different parts of an ASP.NET Core MVC application.
 
@@ -1785,7 +1776,7 @@ ViewBag and ViewData are used to pass data from a controller to a view during th
 
 ---
 
-## 22. What is the difference between a View and a Partial View?
+## 22. What is the difference between a View and a Partial View? <span class="study-question-id" data-study-id="mvc-027" aria-hidden="true"></span>
 
 In ASP.NET Core MVC, both View and Partial View are used to display UI content, but they serve different purposes.
 
@@ -1918,7 +1909,7 @@ A View represents a complete page in an MVC application, whereas a Partial View 
 
 ---
 
-## 23. What is Razor Syntax?
+## 23. What is Razor Syntax? <span class="study-question-id" data-study-id="mvc-028" aria-hidden="true"></span>
 
 **Razor Syntax** is a markup syntax used in ASP.NET Core MVC to combine HTML with C# code inside `.cshtml` files.
 
@@ -2025,7 +2016,7 @@ View (Index.cshtml):
 
 ---
 
-## 24. What is the difference between GET and POST?
+## 24. What is the difference between GET and POST? <span class="study-question-id" data-study-id="mvc-029" aria-hidden="true"></span>
 
 GET and POST are HTTP methods used to communicate between a client and a server.
 
@@ -2103,7 +2094,7 @@ GET is used to retrieve data from the server, whereas POST is used to submit dat
 
 ---
 
-## 25. What is Session Management?
+## 25. What is Session Management? <span class="study-question-id" data-study-id="mvc-030" aria-hidden="true"></span>
 
 **Session Management** is a mechanism used to maintain user-specific information across multiple HTTP requests.
 
@@ -2212,7 +2203,7 @@ For distributed applications, distributed session storage such as Redis can be u
 
 ---
 
-## 26. How do you implement Global Exception Handling?
+## 26. How do you implement Global Exception Handling? <span class="study-question-id" data-study-id="mvc-031" aria-hidden="true"></span>
 
 **Global Exception Handling** is a mechanism used to catch and handle unhandled exceptions across the application from a centralized location.
 
@@ -2387,7 +2378,7 @@ app.UseExceptionHandler();
 
 ---
 
-## 27. What is the difference between app.Use(), app.Run(), and app.Map()?
+## 27. What is the difference between app.Use(), app.Run(), and app.Map()? <span class="study-question-id" data-study-id="mvc-032" aria-hidden="true"></span>
 
 These are methods used to configure the ASP.NET Core middleware pipeline.
 
@@ -2473,7 +2464,7 @@ They serve different purposes depending on the overload being used.
 
 ---
 
-## 28. What is CORS? How do you configure CORS?
+## 28. What is CORS? How do you configure CORS? <span class="study-question-id" data-study-id="mvc-033" aria-hidden="true"></span>
 
 **CORS (Cross-Origin Resource Sharing)** is a browser security mechanism that controls whether a web application from one origin can access resources from another origin.
 
@@ -2495,8 +2486,7 @@ These are different origins because their ports are different.
 
 If the frontend calls the backend, the browser may block the response unless the backend allows the cross-origin request through CORS.
 
-### Why Do We Need CORS?
-
+### Why Do We Need CORS? <span class="study-question-id" data-study-id="mvc-034" aria-hidden="true"></span>
 CORS is commonly required when:
 
 - React frontend communicates with ASP.NET Core API.
@@ -2504,8 +2494,7 @@ CORS is commonly required when:
 - Different domains communicate with each other.
 - Frontend and backend are hosted separately.
 
-### How to Configure CORS?
-
+### How to Configure CORS? <span class="study-question-id" data-study-id="mvc-035" aria-hidden="true"></span>
 Step 1: Register CORS in Program.cs.
 
 ```csharp
@@ -2581,7 +2570,7 @@ Also, CORS is enforced by browsers. It is not an authentication or authorization
 
 ---
 
-## 29. What is appsettings.json?
+## 29. What is appsettings.json? <span class="study-question-id" data-study-id="mvc-036" aria-hidden="true"></span>
 
 **appsettings.json** is a configuration file used in ASP.NET Core to store application settings.
 
@@ -2616,8 +2605,7 @@ appsettings.json:
 }
 ```
 
-### How to Read Configuration?
-
+### How to Read Configuration? <span class="study-question-id" data-study-id="mvc-037" aria-hidden="true"></span>
 Using IConfiguration:
 
 ```csharp
@@ -2668,7 +2656,7 @@ var connectionString =
 
 ---
 
-## 30. How do you manage environment-specific configurations?
+## 30. How do you manage environment-specific configurations? <span class="study-question-id" data-study-id="mvc-038" aria-hidden="true"></span>
 
 ASP.NET Core supports different configurations for different environments, such as:
 
@@ -2720,8 +2708,7 @@ appsettings.Production.json
 }
 ```
 
-### How Does It Work?
-
+### How Does It Work? <span class="study-question-id" data-study-id="mvc-039" aria-hidden="true"></span>
 ASP.NET Core reads the environment name from the `ASPNETCORE_ENVIRONMENT` environment variable.
 
 For example:
@@ -2784,7 +2771,7 @@ Use Secret Manager during local development and secure environment variables or 
 
 ---
 
-## 31. How do you implement Logging in ASP.NET Core?
+## 31. How do you implement Logging in ASP.NET Core? <span class="study-question-id" data-study-id="mvc-040" aria-hidden="true"></span>
 
 **Logging** is the process of recording application events, errors, warnings, and information for monitoring and debugging.
 
@@ -2867,8 +2854,7 @@ _logger.LogInformation(
 
 Structured logging allows log values to be stored and queried separately.
 
-### Where Can Logs Be Stored?
-
+### Where Can Logs Be Stored? <span class="study-question-id" data-study-id="mvc-041" aria-hidden="true"></span>
 Logs can be sent to:
 
 - Console
@@ -2884,7 +2870,7 @@ Additional logging providers can be configured depending on application requirem
 
 ---
 
-## 32. What is Serilog?
+## 32. What is Serilog? <span class="study-question-id" data-study-id="mvc-042" aria-hidden="true"></span>
 
 **Serilog** is a third-party logging library used in .NET applications for structured logging.
 
@@ -2991,7 +2977,7 @@ This means we can change the logging implementation without changing the logging
 
 ---
 
-## 33. How do you secure an ASP.NET Core application?
+## 33. How do you secure an ASP.NET Core application? <span class="study-question-id" data-study-id="mvc-043" aria-hidden="true"></span>
 
 Application security means protecting an application from unauthorized access, attacks, data leakage, and malicious requests.
 
@@ -3120,14 +3106,13 @@ Regularly update .NET packages and address known security vulnerabilities.
 
 ---
 
-## 34. What is an Anti-Forgery Token?
+## 34. What is an Anti-Forgery Token? <span class="study-question-id" data-study-id="mvc-044" aria-hidden="true"></span>
 
 An **Anti-Forgery Token** is a security mechanism used to protect web applications against Cross-Site Request Forgery (CSRF) attacks.
 
 CSRF is an attack in which a malicious website tricks an authenticated user's browser into sending an unwanted request to another website where the user is already logged in.
 
-### How Does an Anti-Forgery Token Work?
-
+### How Does an Anti-Forgery Token Work? <span class="study-question-id" data-study-id="mvc-045" aria-hidden="true"></span>
 1. The server generates an anti-forgery token.
 2. The token is included in the HTML form.
 3. The browser submits the form along with the token.
@@ -3205,7 +3190,7 @@ They are not a replacement for authentication or authorization.
 
 ---
 
-## 35. What is the difference between Authentication and Authorization?
+## 35. What is the difference between Authentication and Authorization? <span class="study-question-id" data-study-id="mvc-046" aria-hidden="true"></span>
 
 Authentication and Authorization are two important security concepts in ASP.NET Core.
 

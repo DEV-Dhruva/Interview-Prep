@@ -1,14 +1,10 @@
 ---
-layout: study
-study_mode: qa
 title: 'Azure Cloud Services'
 ---
 
-# Azure Cloud Services
-
 The examples use a small order application built with ASP.NET Core. Names such as storage accounts and resource groups are examples; real values come from the Azure environment.
 
-## 1. What is Microsoft Azure?
+## 1. What is Microsoft Azure? <span class="study-question-id" data-study-id="az-001" aria-hidden="true"></span>
 
 Microsoft Azure is Microsoft's cloud computing platform. It provides services for hosting applications, storing data, networking, messaging, identity, and monitoring. Instead of buying and maintaining all the hardware yourself, you can provision these services in Azure and manage them through the portal, command-line tools, or code.
 
@@ -18,7 +14,7 @@ For example, an order application could run in Azure App Service, store uploaded
 
 ---
 
-## 2. What is the difference between IaaS, PaaS, and SaaS?
+## 2. What is the difference between IaaS, PaaS, and SaaS? <span class="study-question-id" data-study-id="az-002" aria-hidden="true"></span>
 
 | Model | Full form | What you manage | Example |
 | --- | --- | --- | --- |
@@ -30,7 +26,7 @@ For example, an order application could run in Azure App Service, store uploaded
 
 ---
 
-## 3. What is Azure App Service?
+## 3. What is Azure App Service? <span class="study-question-id" data-study-id="az-003" aria-hidden="true"></span>
 
 Azure App Service is a managed platform for hosting web applications, application programming interfaces (APIs), and mobile back ends. Azure manages much of the underlying hosting infrastructure, while I configure and deploy the application. App Service supports .NET and other common stacks, and it can also host custom containers.
 
@@ -40,7 +36,7 @@ For example, I can publish an ASP.NET Core order API to an App Service web app a
 
 ---
 
-## 4. How do you deploy an ASP.NET Core application to Azure App Service?
+## 4. How do you deploy an ASP.NET Core application to Azure App Service? <span class="study-question-id" data-study-id="az-004" aria-hidden="true"></span>
 
 I create an App Service and an App Service plan, choose the supported .NET runtime or container setup, configure application settings, then publish the application. I can deploy from Visual Studio, the Azure portal, Azure command-line tools, or an automated pipeline. After deployment, I check the application URL, logs, health, and configuration.
 
@@ -50,7 +46,7 @@ For example, an Azure DevOps pipeline can restore packages, build and publish th
 
 ---
 
-## 5. What is Azure Functions?
+## 5. What is Azure Functions? <span class="study-question-id" data-study-id="az-005" aria-hidden="true"></span>
 
 Azure Functions is a serverless compute service for running code in response to events. A function can be started by a timer, a Hypertext Transfer Protocol (HTTP) request, a queue message, or another supported trigger. Azure manages the function hosting environment, and the available scaling behavior depends on the hosting plan.
 
@@ -60,7 +56,7 @@ For example, an order API can put an email notification message on a queue, and 
 
 ---
 
-## 6. What is the difference between Azure Functions and Web API?
+## 6. What is the difference between Azure Functions and Web API? <span class="study-question-id" data-study-id="az-006" aria-hidden="true"></span>
 
 | Azure Functions | Web API |
 | --- | --- |
@@ -75,7 +71,7 @@ For example, a Web API can accept an order, while a function processes a queue m
 
 ---
 
-## 7. What are triggers in Azure Functions?
+## 7. What are triggers in Azure Functions? <span class="study-question-id" data-study-id="az-007" aria-hidden="true"></span>
 
 A trigger defines the event that starts a function and supplies data related to that event. A function has one trigger. Bindings can optionally connect the function to other services for input or output.
 
@@ -85,7 +81,7 @@ For example, a Queue Storage trigger starts a function when an order message bec
 
 ---
 
-## 8. Explain HTTP Trigger.
+## 8. Explain HTTP Trigger. <span class="study-question-id" data-study-id="az-008" aria-hidden="true"></span>
 
 An HTTP trigger runs a function when it receives an HTTP request. It can be used for a webhook or a small HTTP endpoint. The function reads request data and returns an HTTP response. Access can be controlled by the function's authorization configuration and other security measures.
 
@@ -95,7 +91,7 @@ For example, a payment provider can call an HTTP-triggered function when a payme
 
 ---
 
-## 9. Explain Timer Trigger.
+## 9. Explain Timer Trigger. <span class="study-question-id" data-study-id="az-009" aria-hidden="true"></span>
 
 A Timer trigger runs a function on a schedule expressed as a timer schedule. It is useful for recurring background work that does not need a user request to start it.
 
@@ -105,7 +101,7 @@ For example, a timer-triggered function can run every night to find orders that 
 
 ---
 
-## 10. Explain Queue Trigger.
+## 10. Explain Queue Trigger. <span class="study-question-id" data-study-id="az-010" aria-hidden="true"></span>
 
 A Queue trigger starts a function when a message appears in an Azure Storage queue. The function receives the message and processes it. Queue-triggered processing is generally at least once, so the handler should be designed to tolerate a message being delivered again.
 
@@ -115,7 +111,7 @@ For example, an order API can add an `OrderCreated` message to a queue. A functi
 
 ---
 
-## 11. What is Azure Blob Storage?
+## 11. What is Azure Blob Storage? <span class="study-question-id" data-study-id="az-011" aria-hidden="true"></span>
 
 Azure Blob Storage is Microsoft's object storage service for unstructured data, such as files, images, backups, and logs. Data is organized in a storage account and containers, with each object stored as a blob.
 
@@ -125,7 +121,7 @@ For example, an order application can store invoice PDFs in a container and keep
 
 ---
 
-## 12. What are the different types of Blob Storage?
+## 12. What are the different types of Blob Storage? <span class="study-question-id" data-study-id="az-012" aria-hidden="true"></span>
 
 Azure Blob Storage has three blob types:
 
@@ -141,7 +137,7 @@ Choose a type based on how the data is written and read. A blob's type is set wh
 
 ---
 
-## 13. What is the difference between Blob Storage and File Storage?
+## 13. What is the difference between Blob Storage and File Storage? <span class="study-question-id" data-study-id="az-013" aria-hidden="true"></span>
 
 | Blob Storage | Azure Files |
 | --- | --- |
@@ -155,7 +151,7 @@ For example, a website serving product images can keep them as blobs. A legacy a
 
 ---
 
-## 14. How do you upload a file to Azure Blob Storage using .NET?
+## 14. How do you upload a file to Azure Blob Storage using .NET? <span class="study-question-id" data-study-id="az-014" aria-hidden="true"></span>
 
 I use the Azure Storage Blob client library. I create a `BlobServiceClient`, get the target container and blob client, then upload a stream or file. In Azure, I prefer Microsoft Entra ID authentication with a managed identity and grant the application only the required storage role.
 
@@ -180,7 +176,7 @@ The account name and file name above are examples. The application's identity ne
 
 ---
 
-## 15. What is Azure Queue Storage?
+## 15. What is Azure Queue Storage? <span class="study-question-id" data-study-id="az-015" aria-hidden="true"></span>
 
 Azure Queue Storage is a service for storing messages that applications can process asynchronously. A producer adds messages to a queue, and one or more consumers retrieve and process them.
 
@@ -190,7 +186,7 @@ For example, the order API can add a message containing an order identifier afte
 
 ---
 
-## 16. How does Azure Queue Storage work?
+## 16. How does Azure Queue Storage work? <span class="study-question-id" data-study-id="az-016" aria-hidden="true"></span>
 
 A producer writes a message to a queue. A consumer retrieves it, and the message becomes temporarily invisible to other consumers while it is being processed. If processing succeeds, the consumer deletes it. If the consumer fails or the visibility period expires, the message can become available again, so processing must account for retries and duplicate delivery.
 
@@ -200,7 +196,7 @@ For example, a worker receives an `OrderId` message and generates a receipt. It 
 
 ---
 
-## 17. What is the difference between Queue Storage and Service Bus?
+## 17. What is the difference between Queue Storage and Service Bus? <span class="study-question-id" data-study-id="az-017" aria-hidden="true"></span>
 
 | Azure Queue Storage | Azure Service Bus |
 | --- | --- |
@@ -214,7 +210,7 @@ For example, a background job that processes independent invoice requests may fi
 
 ---
 
-## 18. What is a connection string in Azure?
+## 18. What is a connection string in Azure? <span class="study-question-id" data-study-id="az-018" aria-hidden="true"></span>
 
 A connection string is a text value containing settings a client library uses to connect to a service. Depending on the service, it may contain an endpoint, account name, and secret key. A connection string is configuration; if it contains credentials, it must be treated as a secret.
 
@@ -224,7 +220,7 @@ For example, a local development setting might provide a database connection str
 
 ---
 
-## 19. How do you securely store connection strings?
+## 19. How do you securely store connection strings? <span class="study-question-id" data-study-id="az-019" aria-hidden="true"></span>
 
 I avoid placing production secrets in source code or checked-in configuration files. Depending on the scenario, I can use App Service application settings or Azure Key Vault, and use a managed identity so the application can access the secret without storing a separate credential in the code. I also limit access, rotate secrets when needed, and keep development secrets out of the repository.
 
@@ -234,7 +230,7 @@ For example, an App Service can use its managed identity to read a database secr
 
 ---
 
-## 20. What is Azure Key Vault?
+## 20. What is Azure Key Vault? <span class="study-question-id" data-study-id="az-020" aria-hidden="true"></span>
 
 Azure Key Vault is a cloud service for securely storing and controlling access to secrets, cryptographic keys, and certificates. Applications and authorized users can access those items through configured identity and permissions.
 
@@ -244,7 +240,7 @@ For example, an application can retrieve a third-party API key from Key Vault at
 
 ---
 
-## 21. What is a shared access signature (SAS) token?
+## 21. What is a shared access signature (SAS) token? <span class="study-question-id" data-study-id="az-021" aria-hidden="true"></span>
 
 A shared access signature (SAS) is a token that grants limited access to an Azure Storage resource. It can specify which resource can be accessed, permitted operations, and a validity period. A SAS should be scoped narrowly and kept private because anyone who has a valid token may use its granted permissions.
 
@@ -254,7 +250,7 @@ For example, an application can issue a short-lived, read-only SAS for one invoi
 
 ---
 
-## 22. What is Managed Identity?
+## 22. What is Managed Identity? <span class="study-question-id" data-study-id="az-022" aria-hidden="true"></span>
 
 A managed identity is an identity provided and managed by Azure for a supported resource, such as an App Service. The application can use it to authenticate to other Azure services without keeping a password or client secret in its configuration.
 
@@ -264,7 +260,7 @@ For example, I can enable a managed identity on an App Service and grant that id
 
 ---
 
-## 23. What is Application Insights?
+## 23. What is Application Insights? <span class="study-question-id" data-study-id="az-023" aria-hidden="true"></span>
 
 Application Insights is an application monitoring service in Azure Monitor. It collects telemetry such as requests, dependencies, exceptions, and traces so developers can investigate application behavior and failures.
 
@@ -274,7 +270,7 @@ For example, if an order endpoint becomes slow, I can inspect request duration a
 
 ---
 
-## 24. How do you monitor an application hosted on Azure?
+## 24. How do you monitor an application hosted on Azure? <span class="study-question-id" data-study-id="az-024" aria-hidden="true"></span>
 
 I combine application telemetry with platform health information. I use Application Insights for request duration, exceptions, dependency calls, and traces; Azure Monitor metrics and alerts for resource behavior; and App Service logs or log stream for startup and runtime details. I define useful alerts and correlate them with a time range and operation when investigating an issue.
 
@@ -284,7 +280,7 @@ For example, if users report that order submission is slow, I check request dura
 
 ---
 
-## 25. What is Azure DevOps?
+## 25. What is Azure DevOps? <span class="study-question-id" data-study-id="az-025" aria-hidden="true"></span>
 
 Azure DevOps is a set of development services that can support source control, work tracking, builds, releases, and package management. Teams can use Azure Repos for Git repositories and Azure Pipelines to automate builds and deployments.
 
@@ -294,7 +290,7 @@ For example, a team can keep an ASP.NET Core API in an Azure Repos Git repositor
 
 ---
 
-## 26. What is a build pipeline?
+## 26. What is a build pipeline? <span class="study-question-id" data-study-id="az-026" aria-hidden="true"></span>
 
 A build pipeline automates steps that turn source code into a validated build artifact. It commonly restores dependencies, builds the application, runs configured checks, and publishes the output for a later deployment stage.
 
@@ -304,7 +300,7 @@ For example, an ASP.NET Core build pipeline can run `dotnet restore`, `dotnet bu
 
 ---
 
-## 27. What is a release pipeline?
+## 27. What is a release pipeline? <span class="study-question-id" data-study-id="az-027" aria-hidden="true"></span>
 
 A release pipeline takes a build artifact and deploys it to one or more environments. It can apply environment-specific configuration, require approvals, and run checks after deployment. Azure Pipelines can express this through deployment stages and jobs; teams may also use the term release pipeline for the deployment workflow.
 
@@ -314,7 +310,7 @@ For example, the same API artifact can be deployed to a test App Service first, 
 
 ---
 
-## 28. What is CI/CD?
+## 28. What is CI/CD? <span class="study-question-id" data-study-id="az-028" aria-hidden="true"></span>
 
 Continuous integration and continuous delivery/deployment (CI/CD) is a set of practices that automates integrating code changes and delivering them through build, validation, and deployment steps. With continuous delivery, a change is kept ready for release, often with a manual approval. With continuous deployment, validated changes can be deployed automatically.
 
@@ -324,7 +320,7 @@ For example, a pull request can trigger a build and checks. After the change is 
 
 ---
 
-## 29. How do you deploy an application from Azure DevOps to Azure App Service?
+## 29. How do you deploy an application from Azure DevOps to Azure App Service? <span class="study-question-id" data-study-id="az-029" aria-hidden="true"></span>
 
 I create a pipeline connected to the repository and configure an Azure service connection with the required deployment permissions. The pipeline restores, builds, and publishes the ASP.NET Core application, stores the output as an artifact, and uses an App Service deployment task to deploy it to the chosen web app. I then verify the deployment and check logs and health.
 
@@ -334,7 +330,7 @@ For example, a YAML (a recursive acronym for "YAML Ain't Markup Language") pipel
 
 ---
 
-## 30. What happens if an Azure Function fails while processing a queue message?
+## 30. What happens if an Azure Function fails while processing a queue message? <span class="study-question-id" data-study-id="az-030" aria-hidden="true"></span>
 
 For an Azure Queue Storage trigger, a failed invocation does not normally delete the message. The message becomes visible again after the configured visibility timeout and the function can retry it. After repeated failures, the Functions runtime moves the message to a poison queue named `<queue-name>-poison`, where it can be investigated or handled separately. The retry count and behavior are configurable, so I check the function's host configuration rather than assuming a universal number.
 

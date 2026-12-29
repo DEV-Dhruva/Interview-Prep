@@ -1,0 +1,40 @@
+---
+title: NET Full Stack Developer Interview
+description: Topic-wise interview questions and answers by Dhruva.
+template: splash
+hero:
+  tagline: Created by Dhruva. Topic-wise interview prep.
+  actions:
+    - text: Browse interview topics
+      link: /topics/01-csharp/
+      icon: right-arrow
+---
+
+import { Badge, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Prepare by topic
+
+Use the sidebar to move between topics, the page outline to jump between questions, or search to find a term across the guide.
+
+<CardGrid>
+  <LinkCard title="C# Questions" href={`${import.meta.env.BASE_URL}topics/01-csharp/`} description="Language fundamentals and common interview questions." />
+  <LinkCard title="C# Coding Questions" href={`${import.meta.env.BASE_URL}topics/02-csharp-coding-questions/`} description="Programming problems with C# solutions." />
+  <LinkCard title="OOP and SOLID Principles" href={`${import.meta.env.BASE_URL}topics/03-oop-solid-principles/`} description="Object-oriented concepts and design principles." />
+  <LinkCard title="ASP.NET Core and MVC" href={`${import.meta.env.BASE_URL}topics/04-dotnet-core-mvc/`} description="Framework and MVC interview questions." />
+  <LinkCard title="Web API and REST API" href={`${import.meta.env.BASE_URL}topics/05-dotnet-web-api/`} description="HTTP, REST, and .NET API concepts." />
+  <LinkCard title="Entity Framework Core, LINQ and Dapper" href={`${import.meta.env.BASE_URL}topics/06-ef-core-linq-dapper/`} description="Data access, queries, and performance." />
+  <LinkCard title="SQL Server" href={`${import.meta.env.BASE_URL}topics/07-sql-server/`} description="SQL fundamentals, transactions, and database concepts." />
+  <LinkCard title="SQL Server Practical Questions" href={`${import.meta.env.BASE_URL}topics/08-sql-server-practical-questions/`} description="Hands-on SQL queries with explanations." />
+  <LinkCard title="SQL Query Optimization" href={`${import.meta.env.BASE_URL}topics/09-sql-query-optimization/`} description="Query tuning and performance scenarios." />
+  <LinkCard title="Angular and TypeScript" href={`${import.meta.env.BASE_URL}topics/10-angular-and-typescript/`} description="Angular concepts, TypeScript, and examples." />
+  <LinkCard title="Azure Cloud Services" href={`${import.meta.env.BASE_URL}topics/11-azure-cloud-services/`} description="Hosting, storage, identity, monitoring, and deployment." />
+  <LinkCard title="Design Patterns" href={`${import.meta.env.BASE_URL}topics/12-design-patterns/`} description="Singleton, Factory, Strategy, Adapter, and scenario-based questions." />
+  <div class="coming-soon-card"><Card title="Azure Functions, SendGrid and Email Automation"><p>Function triggers, email delivery, and automation workflows.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="Third-Party API Integrations"><p>YouTube, barcode lookup, and reliable external API integrations.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="FCM, OneSignal and Push Notifications"><p>Push notification services, device registration, and delivery.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="Ionic, Angular and Mobile Application Development"><p>Mobile app structure, Angular integration, and Ionic features.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="SignalR and Real-Time Communication"><p>Live updates, hubs, and real-time communication patterns.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="Git, GitHub, Docker and CI/CD"><p>Source control, containers, and automated build and deployment.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="Project-Based Questions: Resume Scenarios"><p>Architecture and implementation questions from project scenarios.</p><Badge text="Coming soon" variant="note" /></Card></div>
+  <div class="coming-soon-card"><Card title="HR and Managerial Questions"><p>Common HR, communication, and workplace scenario questions.</p><Badge text="Coming soon" variant="note" /></Card></div>
+</CardGrid>

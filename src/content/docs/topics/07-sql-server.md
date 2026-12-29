@@ -1,14 +1,10 @@
 ---
-layout: study
-study_mode: qa
 title: 'SQL Server'
 ---
 
-# SQL Server
-
 The SQL examples use SQL Server T-SQL. For employee examples, assume `Employees` has `EmployeeId`, `FirstName`, `LastName`, `Email`, `DepartmentId`, `ManagerId`, `Salary`, `IsActive`, and `CreatedAt`, and `Departments` has `DepartmentId` and `DepartmentName`.
 
-## 1. What is SQL Server?
+## 1. What is SQL Server? <span class="study-question-id" data-study-id="sql-001" aria-hidden="true"></span>
 
 Microsoft SQL Server is a relational database management system (RDBMS). It stores data in tables and uses T-SQL, Microsoft's extension of SQL, to query and change that data.
 
@@ -24,7 +20,7 @@ This query asks SQL Server for selected employee columns where the salary is at 
 
 ---
 
-## 2. What is a primary key?
+## 2. What is a primary key? <span class="study-question-id" data-study-id="sql-002" aria-hidden="true"></span>
 
 A primary key is a column, or combination of columns, that uniquely identifies each row in a table. Its values must be unique and cannot be `NULL`. A table can have only one primary key constraint, though that key can contain several columns.
 
@@ -42,7 +38,7 @@ Here, each department must have a different `DepartmentId`.
 
 ---
 
-## 3. What is a foreign key?
+## 3. What is a foreign key? <span class="study-question-id" data-study-id="sql-003" aria-hidden="true"></span>
 
 A foreign key links a column in one table to a primary or unique key in another table. It helps enforce referential integrity, which means a row cannot refer to a parent row that does not exist. A foreign key can be `NULL` unless the column is also declared `NOT NULL`.
 
@@ -62,7 +58,7 @@ The foreign key prevents an employee from being assigned to a non-existent depar
 
 ---
 
-## 4. What is a unique key?
+## 4. What is a unique key? <span class="study-question-id" data-study-id="sql-004" aria-hidden="true"></span>
 
 A `UNIQUE` constraint ensures that a column, or combination of columns, has no duplicate values. Unlike a primary key, a table can have several unique constraints. In SQL Server, a single-column unique constraint allows at most one `NULL` value.
 
@@ -77,7 +73,7 @@ This prevents two employees from having the same email address.
 
 ---
 
-## 5. What is the difference between a Primary Key and a Unique Key?
+## 5. What is the difference between a Primary Key and a Unique Key? <span class="study-question-id" data-study-id="sql-005" aria-hidden="true"></span>
 
 Both prevent duplicate key values. A primary key is the table's main row identifier and cannot contain `NULL`. A table can have one primary key constraint and several unique constraints. In SQL Server, a single-column unique constraint permits at most one `NULL`.
 
@@ -101,7 +97,7 @@ Here, `UserId` is the primary key and `Email` is also required to be unique.
 
 ---
 
-## 6. What is a clustered index?
+## 6. What is a clustered index? <span class="study-question-id" data-study-id="sql-006" aria-hidden="true"></span>
 
 A clustered index stores the table's row data at the leaf level of the index, in the order of its key. This gives SQL Server an efficient path to retrieve ranges of rows by that key. A table can have only one clustered index because its rows can have only one stored order.
 
@@ -123,7 +119,7 @@ Choose a clustered key that fits common lookups and range queries; changing it l
 
 ---
 
-## 7. What is a non-clustered index?
+## 7. What is a non-clustered index? <span class="study-question-id" data-study-id="sql-007" aria-hidden="true"></span>
 
 A non-clustered index is a separate structure containing index keys and a locator that points to the matching table row. It can speed up searches and sorting without changing how the table's row data is stored. A table can have multiple non-clustered indexes.
 
@@ -138,7 +134,7 @@ SQL Server can use this index to find employees by last name instead of checking
 
 ---
 
-## 8. Can a table have multiple clustered indexes?
+## 8. Can a table have multiple clustered indexes? <span class="study-question-id" data-study-id="sql-008" aria-hidden="true"></span>
 
 No. A table can have only one clustered index because the table's row data is stored at the leaf level of that index and can follow only one key order. You can create multiple non-clustered indexes for other search needs.
 
@@ -162,7 +158,7 @@ This table has one clustered index and one non-clustered index. A second cluster
 
 ---
 
-## 9. What is a composite index?
+## 9. What is a composite index? <span class="study-question-id" data-study-id="sql-009" aria-hidden="true"></span>
 
 A composite index uses two or more columns as its key. The order of the columns matters: SQL Server can efficiently use the index starting from its leftmost key column.
 
@@ -177,7 +173,7 @@ This index can help a query filtering by `DepartmentId`, or by both department a
 
 ---
 
-## 10. What is a covering index?
+## 10. What is a covering index? <span class="study-question-id" data-study-id="sql-010" aria-hidden="true"></span>
 
 A covering index contains all the columns a query needs, including its search and output columns. SQL Server can then return the result from the index without looking up the full table row.
 
@@ -193,7 +189,7 @@ This may cover a query that filters by department and returns those three includ
 
 ---
 
-## 11. What is the difference between DELETE, TRUNCATE, and DROP?
+## 11. What is the difference between DELETE, TRUNCATE, and DROP? <span class="study-question-id" data-study-id="sql-011" aria-hidden="true"></span>
 
 | Command | What it removes | Can filter rows? | Other key behavior |
 |---|---|---|---|
@@ -214,7 +210,7 @@ DELETE FROM Employees WHERE DepartmentId = 4;
 
 ---
 
-## 12. What is the difference between WHERE and HAVING?
+## 12. What is the difference between WHERE and HAVING? <span class="study-question-id" data-study-id="sql-012" aria-hidden="true"></span>
 
 | Clause | Filters | When it applies | Example use |
 |---|---|---|---|
@@ -235,7 +231,7 @@ This first excludes employees earning 30,000 or less, then keeps departments wit
 
 ---
 
-## 13. What is the difference between UNION and UNION ALL?
+## 13. What is the difference between UNION and UNION ALL? <span class="study-question-id" data-study-id="sql-013" aria-hidden="true"></span>
 
 | Operator | Removes duplicate result rows? | When to use it |
 |---|---:|---|
@@ -256,7 +252,7 @@ Use `UNION ALL` when duplicates are allowed or should be retained; it avoids the
 
 ---
 
-## 14. What are SQL joins?
+## 14. What are SQL joins? <span class="study-question-id" data-study-id="sql-014" aria-hidden="true"></span>
 
 A join combines rows from two or more tables using a related column or condition. For example, employees and departments can be joined using `DepartmentId`.
 
@@ -272,7 +268,7 @@ The join type determines whether rows without a match are included.
 
 ---
 
-## 15. Explain INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN.
+## 15. Explain INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN. <span class="study-question-id" data-study-id="sql-015" aria-hidden="true"></span>
 
 | Join | Rows it keeps |
 |---|---|
@@ -303,7 +299,7 @@ So `Employees LEFT JOIN Departments` and `Departments RIGHT JOIN Employees` both
 
 ---
 
-## 16. What is a self join?
+## 16. What is a self join? <span class="study-question-id" data-study-id="sql-016" aria-hidden="true"></span>
 
 A self join joins a table to itself. It is useful when rows in the table refer to other rows in that same table, such as employees and their managers. This example uses the `ManagerId` column; different aliases distinguish the employee and manager rows.
 
@@ -321,7 +317,7 @@ Each employee row is matched with another employee row that represents the manag
 
 ---
 
-## 17. What is a cross join?
+## 17. What is a cross join? <span class="study-question-id" data-study-id="sql-017" aria-hidden="true"></span>
 
 A `CROSS JOIN` returns every possible pair of rows from two tables. If one table has 4 rows and the other has 3, the result has 12 rows. This example assumes there is also a `Shifts` table with a `ShiftName` column.
 
@@ -337,7 +333,7 @@ This can be useful for generating all department and shift combinations. Be care
 
 ---
 
-## 18. What is a subquery?
+## 18. What is a subquery? <span class="study-question-id" data-study-id="sql-018" aria-hidden="true"></span>
 
 A subquery is a query nested inside another SQL statement. It can return a value, a list of values, or rows used by the outer query.
 
@@ -353,7 +349,7 @@ The inner query calculates the average salary. The outer query returns employees
 
 ---
 
-## 19. What is a correlated subquery?
+## 19. What is a correlated subquery? <span class="study-question-id" data-study-id="sql-019" aria-hidden="true"></span>
 
 A correlated subquery refers to a value from the outer query. Logically, it is evaluated for each outer row, though SQL Server may optimize how it runs.
 
@@ -374,7 +370,7 @@ The inner query uses the current employee's department to calculate that departm
 
 ---
 
-## 20. What is a CTE?
+## 20. What is a CTE? <span class="study-question-id" data-study-id="sql-020" aria-hidden="true"></span>
 
 A common table expression (CTE) is a temporary name for a query result, declared with `WITH`. The next statement can use that name, but the CTE does not create a stored table. Think of it as giving one part of a query a readable name.
 
@@ -394,7 +390,7 @@ Here, `HighEarners` names the filtered query. The `SELECT` immediately after the
 
 ---
 
-## 21. What is a temporary table?
+## 21. What is a temporary table? <span class="study-question-id" data-study-id="sql-021" aria-hidden="true"></span>
 
 A temporary table stores rows temporarily in `tempdb`. A local temporary table starts with `#` and is generally available only to the current session (and its nested procedures). It can be indexed and used by multiple statements while it exists.
 
@@ -415,7 +411,7 @@ SQL Server removes a local temporary table when its session ends, or it can be d
 
 ---
 
-## 22. What is the difference between a CTE and a temporary table?
+## 22. What is the difference between a CTE and a temporary table? <span class="study-question-id" data-study-id="sql-022" aria-hidden="true"></span>
 
 | Feature | CTE | Temporary table |
 |---|---|---|
@@ -440,7 +436,7 @@ Use a CTE to make one query easier to read. Use a temporary table when later sta
 
 ---
 
-## 23. What is a view?
+## 23. What is a view? <span class="study-question-id" data-study-id="sql-023" aria-hidden="true"></span>
 
 A view is a named `SELECT` query saved in the database. A normal view stores the query text, not a separate copy of the result rows. When you query the view, SQL Server runs the underlying query against its tables.
 
@@ -457,7 +453,7 @@ The application can select from `dbo.ActiveEmployees` like a table. This gives a
 
 ---
 
-## 24. What is an indexed view?
+## 24. What is an indexed view? <span class="study-question-id" data-study-id="sql-024" aria-hidden="true"></span>
 
 An indexed view is a view with a unique clustered index. SQL Server stores the view's result in that index and maintains it as the underlying tables change. This can speed up some repeated aggregate or join queries, but adds storage and write overhead and has specific creation requirements.
 
@@ -488,7 +484,7 @@ The unique clustered index stores the view result. Indexed views have additional
 
 ---
 
-## 25. What is a stored procedure?
+## 25. What is a stored procedure? <span class="study-question-id" data-study-id="sql-025" aria-hidden="true"></span>
 
 A stored procedure is a named set of T-SQL statements saved in SQL Server. You call it with `EXEC`; it can accept input parameters, run several database operations, and return rows or output values.
 
@@ -510,7 +506,7 @@ Call it with `EXEC dbo.GetEmployeesByDepartment @DepartmentId = 2;`. The paramet
 
 ---
 
-## 26. What is the difference between a stored procedure and a function?
+## 26. What is the difference between a stored procedure and a function? <span class="study-question-id" data-study-id="sql-026" aria-hidden="true"></span>
 
 | Feature | Stored procedure | Function |
 |---|---|---|
@@ -540,7 +536,7 @@ Use a function when you need a value or table inside a query. Use a procedure wh
 
 ---
 
-## 27. What is a trigger?
+## 27. What is a trigger? <span class="study-question-id" data-study-id="sql-027" aria-hidden="true"></span>
 
 A trigger is a stored routine SQL Server runs automatically when a specified event happens. DML triggers respond to `INSERT`, `UPDATE`, or `DELETE` on a table or view. An `AFTER` trigger runs after the change; an `INSTEAD OF` trigger runs in its place. SQL Server also supports DDL triggers for schema changes and logon triggers for login events. A DML trigger runs inside the statement's transaction, so an error can roll the change back.
 
@@ -578,7 +574,7 @@ These are row sets, not single records: one statement can change many rows, so t
 
 ---
 
-## 28. What is a transaction?
+## 28. What is a transaction? <span class="study-question-id" data-study-id="sql-028" aria-hidden="true"></span>
 
 A transaction groups one or more database operations into a single unit. The goal is to commit all of them together or roll them back so partial changes are not left behind.
 
@@ -597,7 +593,7 @@ For a real transfer, check that both accounts exist and handle errors by rolling
 
 ---
 
-## 29. Explain ACID properties.
+## 29. Explain ACID properties. <span class="study-question-id" data-study-id="sql-029" aria-hidden="true"></span>
 
 ACID describes four properties that help transactions keep data reliable:
 
@@ -614,7 +610,7 @@ Suppose account A has $500 and account B has $200. We transfer $100 from A to B,
 
 ---
 
-## 30. What is the difference between COMMIT and ROLLBACK?
+## 30. What is the difference between COMMIT and ROLLBACK? <span class="study-question-id" data-study-id="sql-030" aria-hidden="true"></span>
 
 | Command | Result |
 |---|---|
@@ -637,7 +633,7 @@ Choose one outcome based on whether the complete operation succeeded.
 
 ---
 
-## 31. What is a deadlock?
+## 31. What is a deadlock? <span class="study-question-id" data-study-id="sql-031" aria-hidden="true"></span>
 
 A deadlock happens when transactions are waiting on resources held by each other, so none can continue. SQL Server detects the cycle automatically, chooses one transaction as the victim, and rolls back that entire transaction. The other transaction can then continue.
 
@@ -652,7 +648,7 @@ The victim application receives SQL Server error 1205. SQL Server does not norma
 
 ---
 
-## 32. What is database normalization?
+## 32. What is database normalization? <span class="study-question-id" data-study-id="sql-032" aria-hidden="true"></span>
 
 Normalization is the process of structuring relational tables to reduce repeated data and prevent insert, update, and delete anomalies. It separates facts into related tables connected by keys.
 
@@ -662,7 +658,7 @@ For example, store each department name once in `Departments`. `Employees` store
 
 ---
 
-## 33. Explain 1NF, 2NF, and 3NF.
+## 33. Explain 1NF, 2NF, and 3NF. <span class="study-question-id" data-study-id="sql-033" aria-hidden="true"></span>
 
 The normal forms are steps for arranging table columns so each fact is stored in the right place.
 
@@ -737,7 +733,7 @@ Now the department name is stored once and depends on the department's key.
 
 ---
 
-## 34. What is denormalization?
+## 34. What is denormalization? <span class="study-question-id" data-study-id="sql-034" aria-hidden="true"></span>
 
 Denormalization intentionally stores some repeated or precomputed data to make reads simpler or faster. It can reduce joins, but it uses more storage and creates a responsibility to keep repeated values in sync.
 
@@ -755,7 +751,7 @@ Only denormalize after measuring a read-performance need and deciding how the st
 
 ---
 
-## 35. What is a query execution plan?
+## 35. What is a query execution plan? <span class="study-question-id" data-study-id="sql-035" aria-hidden="true"></span>
 
 A query execution plan shows the operations SQL Server expects, or actually uses, to run a query. It can show scans, seeks, joins, sorts, and estimated or actual row counts. The actual plan includes runtime information from an execution.
 

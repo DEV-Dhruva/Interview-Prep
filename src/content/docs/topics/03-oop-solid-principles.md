@@ -1,12 +1,8 @@
-﻿---
-layout: study
-study_mode: qa
+---
 title: 'OOP Concepts and SOLID Principles in C#'
 ---
 
-# OOP Concepts and SOLID Principles in C#
-
-## 1. What are the four pillars of OOP?
+## 1. What are the four pillars of OOP? <span class="study-question-id" data-study-id="op-001" aria-hidden="true"></span>
 
 The four pillars of Object-Oriented Programming (OOP) are:
 
@@ -24,7 +20,7 @@ Consider an e-commerce application:
 - Inheritance: Different employee types inheriting common employee properties.
 - Polymorphism: Different payment methods implementing the same payment operation.
 
-## 2. Explain encapsulation with a real-world example.
+## 2. Explain encapsulation with a real-world example. <span class="study-question-id" data-study-id="op-002" aria-hidden="true"></span>
 
 Encapsulation means binding data and methods together inside a class and protecting data from direct external access.
 
@@ -82,7 +78,7 @@ Console.WriteLine(account.GetBalance());
 - Provides controlled access to data.
 - Improves maintainability and security.
 
-## 3. Explain abstraction with a practical example.
+## 3. Explain abstraction with a practical example. <span class="study-question-id" data-study-id="op-003" aria-hidden="true"></span>
 
 Abstraction means hiding internal implementation details and exposing only the required functionality.
 
@@ -136,7 +132,7 @@ The calling code uses the common payment contract without knowing the internal i
 - Improves flexibility.
 - Makes applications easier to maintain.
 
-## 4. Explain inheritance and polymorphism.
+## 4. Explain inheritance and polymorphism. <span class="study-question-id" data-study-id="op-004" aria-hidden="true"></span>
 
 ### Inheritance
 
@@ -260,7 +256,7 @@ payment.Pay(2000);
 
 The same method call behaves differently depending on the actual implementation.
 
-## 5. What is the difference between abstraction and encapsulation?
+## 5. What is the difference between abstraction and encapsulation? <span class="study-question-id" data-study-id="op-005" aria-hidden="true"></span>
 
 | Abstraction | Encapsulation |
 |---|---|
@@ -275,7 +271,7 @@ The same method call behaves differently depending on the actual implementation.
 - Abstraction: An order service calls a payment interface without knowing how UPI or card payment is implemented.
 - Encapsulation: A bank account prevents external classes from directly modifying the account balance.
 
-## 6. What is the difference between an interface and an abstract class?
+## 6. What is the difference between an interface and an abstract class? <span class="study-question-id" data-study-id="op-006" aria-hidden="true"></span>
 
 An interface defines a contract that implementing classes must follow.
 
@@ -327,7 +323,7 @@ public abstract class BaseNotificationService
 - Use an interface when different services need to follow the same contract.
 - Use an abstract class when related classes need common properties and reusable implementation.
 
-## 7. Can an interface contain implemented methods?
+## 7. Can an interface contain implemented methods? <span class="study-question-id" data-study-id="op-007" aria-hidden="true"></span>
 
 Yes. Modern C# supports implemented methods inside interfaces through default interface implementations (C# 8 and later).
 
@@ -377,7 +373,7 @@ public class EmailNotificationService : INotificationService
 - Private interface methods can be used internally by other interface methods.
 - Default interface methods are not automatically inherited as ordinary class members.
 
-## 8. Can an abstract class have constructors?
+## 8. Can an abstract class have constructors? <span class="study-question-id" data-study-id="op-008" aria-hidden="true"></span>
 
 Yes, an abstract class can have constructors.
 
@@ -438,7 +434,7 @@ Calculating monthly salary
 - To perform common initialization logic.
 - To ensure the parent class is initialized before the child class.
 
-## 9. What is Dependency Injection?
+## 9. What is Dependency Injection? <span class="study-question-id" data-study-id="op-009" aria-hidden="true"></span>
 
 Dependency Injection (DI) is a design pattern in which an object receives its required dependencies from outside instead of creating them internally.
 
@@ -550,7 +546,7 @@ public class OrderService
 
 ASP.NET Core automatically creates and injects the required dependencies.
 
-## 10. What is Dependency Inversion?
+## 10. What is Dependency Inversion? <span class="study-question-id" data-study-id="op-010" aria-hidden="true"></span>
 
 Dependency Inversion is a principle stating that high-level modules should not depend on low-level modules. Both should depend on abstractions.
 
@@ -632,7 +628,7 @@ Now OrderService depends on the IOrderRepository interface rather than a concret
 - Easy replacement of implementations.
 - Better maintainability.
 
-## 11. What are SOLID principles?
+## 11. What are SOLID principles? <span class="study-question-id" data-study-id="op-011" aria-hidden="true"></span>
 
 SOLID is a collection of five object-oriented design principles that help developers write clean, maintainable, scalable, and flexible applications.
 
@@ -644,7 +640,7 @@ SOLID stands for:
 4. **I - Interface Segregation Principle:** Prefer smaller and specific interfaces.
 5. **D - Dependency Inversion Principle:** Depend on abstractions rather than concrete implementations.
 
-## 12. Explain the Single Responsibility Principle.
+## 12. Explain the Single Responsibility Principle. <span class="study-question-id" data-study-id="op-012" aria-hidden="true"></span>
 
 The Single Responsibility Principle (SRP) states that a class should have only one responsibility and one reason to change.
 
@@ -715,7 +711,7 @@ Now each class has a separate responsibility.
 - EmployeeRepository: Handles database operations.
 - EmployeeReportService: Generates reports.
 
-## 13. Explain the Open/Closed Principle.
+## 13. Explain the Open/Closed Principle. <span class="study-question-id" data-study-id="op-013" aria-hidden="true"></span>
 
 The Open/Closed Principle (OCP) states that software entities should be open for extension but closed for modification.
 
@@ -793,7 +789,7 @@ public class OrderService
 
 Now we can add new payment implementations without changing OrderService.
 
-## 14. Explain the Liskov Substitution Principle.
+## 14. Explain the Liskov Substitution Principle. <span class="study-question-id" data-study-id="op-014" aria-hidden="true"></span>
 
 The Liskov Substitution Principle (LSP) states that objects of a parent class should be replaceable with objects of their child classes without changing the correctness of the program.
 
@@ -872,7 +868,7 @@ Now both Admin and Customer can use common User functionality without being forc
 
 **Important:** A child class should not unexpectedly break the behavior promised by its parent class.
 
-## 15. Explain the Interface Segregation Principle.
+## 15. Explain the Interface Segregation Principle. <span class="study-question-id" data-study-id="op-015" aria-hidden="true"></span>
 
 The Interface Segregation Principle (ISP) states that clients should not be forced to depend on methods they do not use.
 
@@ -981,7 +977,7 @@ public class Admin :
 
 Now each class implements only the interfaces it needs.
 
-## 16. Explain the Dependency Inversion Principle.
+## 16. Explain the Dependency Inversion Principle. <span class="study-question-id" data-study-id="op-016" aria-hidden="true"></span>
 
 The Dependency Inversion Principle (DIP) states that high-level modules should not depend on low-level modules. Both should depend on abstractions.
 
@@ -1056,7 +1052,7 @@ We can change EmailNotificationService to SMSNotificationService without modifyi
 - Easy extension.
 - Flexible architecture.
 
-## 17. How do you apply SOLID principles in real-world applications?
+## 17. How do you apply SOLID principles in real-world applications? <span class="study-question-id" data-study-id="op-017" aria-hidden="true"></span>
 
 Consider an e-commerce application with the following features:
 
@@ -1114,7 +1110,7 @@ builder.Services.AddScoped<OrderService>();
 
 Applying SOLID principles makes applications easier to maintain, test, extend, and scale.
 
-## 18. What is tight coupling and loose coupling?
+## 18. What is tight coupling and loose coupling? <span class="study-question-id" data-study-id="op-018" aria-hidden="true"></span>
 
 Coupling refers to the degree of dependency between two classes.
 
@@ -1204,7 +1200,7 @@ Now OrderService can work with different notification implementations.
 | Less flexible. | More flexible. |
 | Often depends on concrete classes. | Prefers abstractions. |
 
-## 19. What is Composition Over Inheritance?
+## 19. What is Composition Over Inheritance? <span class="study-question-id" data-study-id="op-019" aria-hidden="true"></span>
 
 Composition over inheritance is a design principle that recommends using object composition instead of inheritance whenever it provides a more flexible design.
 
@@ -1282,7 +1278,7 @@ Here, OrderService HAS-A PaymentService.
 - OrderService has a NotificationService.
 - ShoppingCart has a collection of CartItems.
 
-## 20. What is the difference between association, aggregation, and composition?
+## 20. What is the difference between association, aggregation, and composition? <span class="study-question-id" data-study-id="op-020" aria-hidden="true"></span>
 
 All three represent relationships between objects in OOP.
 

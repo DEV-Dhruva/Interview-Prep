@@ -1,14 +1,10 @@
 ---
-layout: study
-study_mode: qa
 title: 'SQL Server Practical Questions'
 ---
 
-# SQL Server Practical Questions
-
 These solutions use SQL Server T-SQL. Employee examples assume `Employees(EmployeeId, FirstName, LastName, DepartmentId, Salary, CreatedAt)`. The question numbers match the SQL Server section in the question bank.
 
-## 36. Write a query to find the second-highest salary
+## 36. Write a query to find the second-highest salary <span class="study-question-id" data-study-id="sqlp-001" aria-hidden="true"></span>
 
 **Question:** Find the second-highest distinct salary in the `Employees` table.
 
@@ -27,7 +23,7 @@ WHERE Salary < (SELECT MAX(Salary) FROM Employees);
 
 ---
 
-## 37. Find the highest salary department-wise
+## 37. Find the highest salary department-wise <span class="study-question-id" data-study-id="sqlp-002" aria-hidden="true"></span>
 
 **Question:** Return the highest salary in each department, including departments with no employees.
 
@@ -49,7 +45,7 @@ GROUP BY d.DepartmentId, d.DepartmentName;
 
 ---
 
-## 38. Find duplicate records in a table
+## 38. Find duplicate records in a table <span class="study-question-id" data-study-id="sqlp-003" aria-hidden="true"></span>
 
 **Question:** Find employees with the same first name, last name, and department.
 
@@ -72,7 +68,7 @@ HAVING COUNT(*) > 1;
 
 ---
 
-## 39. Delete duplicate records while keeping one record
+## 39. Delete duplicate records while keeping one record <span class="study-question-id" data-study-id="sqlp-004" aria-hidden="true"></span>
 
 **Question:** Remove duplicate employees based on first name, last name, and department, keeping the row with the lowest `EmployeeId`.
 
@@ -101,7 +97,7 @@ WHERE RowNum > 1;
 
 ---
 
-## 40. Find employees who do not belong to any department
+## 40. Find employees who do not belong to any department <span class="study-question-id" data-study-id="sqlp-005" aria-hidden="true"></span>
 
 **Question:** Return employees with no matching department, including employees whose `DepartmentId` is `NULL`.
 
@@ -121,7 +117,7 @@ WHERE d.DepartmentId IS NULL;
 
 ---
 
-## 41. Find the top 3 highest-paid employees in each department
+## 41. Find the top 3 highest-paid employees in each department <span class="study-question-id" data-study-id="sqlp-006" aria-hidden="true"></span>
 
 **Question:** Return up to three employees per department, ordered by salary from highest to lowest.
 
@@ -154,7 +150,7 @@ WHERE RowNum <= 3;
 
 ---
 
-## 42. Find employees earning more than their department's average salary
+## 42. Find employees earning more than their department's average salary <span class="study-question-id" data-study-id="sqlp-007" aria-hidden="true"></span>
 
 **Question:** Return employees whose salary is above the average salary for their own department.
 
@@ -181,7 +177,7 @@ WHERE Salary > DepartmentAverage;
 
 ---
 
-## 43. Find the count of employees department-wise
+## 43. Find the count of employees department-wise <span class="study-question-id" data-study-id="sqlp-008" aria-hidden="true"></span>
 
 **Question:** Return the employee count for every department, including departments with zero employees.
 
@@ -202,7 +198,7 @@ GROUP BY d.DepartmentId, d.DepartmentName;
 
 ---
 
-## 44. Find the nth highest salary
+## 44. Find the nth highest salary <span class="study-question-id" data-study-id="sqlp-009" aria-hidden="true"></span>
 
 **Question:** Find employees with the third-highest distinct salary. Change `@N` to request another rank.
 
@@ -231,7 +227,7 @@ WHERE SalaryRank = @N;
 
 ---
 
-## 45. Find records created in the last 7 days
+## 45. Find records created in the last 7 days <span class="study-question-id" data-study-id="sqlp-010" aria-hidden="true"></span>
 
 **Question:** Return employees created during the last seven days. This example assumes `CreatedAt` stores UTC timestamps.
 
@@ -250,7 +246,7 @@ WHERE CreatedAt >= DATEADD(day, -7, SYSUTCDATETIME());
 
 ---
 
-## 46. Fetch the latest record for each user
+## 46. Fetch the latest record for each user <span class="study-question-id" data-study-id="sqlp-011" aria-hidden="true"></span>
 
 **Question:** From `UserRecords(UserId, RecordId, CreatedAt)`, return the newest record for each user.
 
@@ -282,7 +278,7 @@ WHERE RowNum = 1;
 
 ---
 
-## 47. Write a query using `ROW_NUMBER()`
+## 47. Write a query using `ROW_NUMBER()` <span class="study-question-id" data-study-id="sqlp-012" aria-hidden="true"></span>
 
 **Question:** Number employees within each department by salary, from highest to lowest.
 
@@ -307,7 +303,7 @@ FROM Employees;
 
 ---
 
-## 48. Explain `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()`
+## 48. Explain `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` <span class="study-question-id" data-study-id="sqlp-013" aria-hidden="true"></span>
 
 **Question:** Compare how the three window functions number employees when salary values tie.
 
@@ -348,7 +344,7 @@ FROM SampleSalaries;
 
 ---
 
-## 49. Write a query using a CTE
+## 49. Write a query using a CTE <span class="study-question-id" data-study-id="sqlp-014" aria-hidden="true"></span>
 
 **Question:** Use a CTE to find departments with at least five employees.
 
@@ -372,7 +368,7 @@ WHERE EmployeeCount >= 5;
 
 ---
 
-## 50. How would you optimize a slow-running SQL query?
+## 50. How would you optimize a slow-running SQL query? <span class="study-question-id" data-study-id="sqlp-015" aria-hidden="true"></span>
 
 **Question:** Describe a practical process for finding and improving a slow SQL Server query.
 

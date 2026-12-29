@@ -1,12 +1,8 @@
 ---
-layout: study
-study_mode: qa
-title: 'SQL Query Optimization — Resume-Based Questions'
+title: 'SQL Query Optimization - Resume-Based Questions'
 ---
 
-# SQL Query Optimization — Resume-Based Questions
-
-## 1. You mentioned optimizing stored procedures. What exactly did you optimize?
+## 1. You mentioned optimizing stored procedures. What exactly did you optimize? <span class="study-question-id" data-study-id="sqlo-001" aria-hidden="true"></span>
 
 For example, let's say a page loads recent orders for one customer. Its stored procedure filters by `CustomerId` and `CreatedAt`, but the plan scans many rows. A possible index for that query is:
 
@@ -20,7 +16,7 @@ INCLUDE (OrderId, Status, Total);
 
 ---
 
-## 2. How do you identify a slow-running SQL query?
+## 2. How do you identify a slow-running SQL query? <span class="study-question-id" data-study-id="sqlo-002" aria-hidden="true"></span>
 
 Start with evidence from the affected page or operation. Find the SQL statements it runs, measure their duration and frequency, and check logical reads, CPU time, and waits. SQL Server Query Store can help compare query performance over time. Extended Events can capture slow statements and related details.
 
@@ -42,7 +38,7 @@ Do not assume the longest-looking query is the problem. Compare measurements usi
 
 ---
 
-## 3. How do you analyze an execution plan?
+## 3. How do you analyze an execution plan? <span class="study-question-id" data-study-id="sqlo-003" aria-hidden="true"></span>
 
 An execution plan shows how SQL Server expects to run a query. An actual execution plan also includes information from the run, such as actual row counts. Compare estimated and actual rows, then look at scans, seeks, joins, sorts, key lookups, spills, and warnings.
 
@@ -60,7 +56,7 @@ An operator with a high displayed cost is a clue, not proof by itself. Use the p
 
 ---
 
-## 4. What is an index seek versus an index scan?
+## 4. What is an index seek versus an index scan? <span class="study-question-id" data-study-id="sqlo-004" aria-hidden="true"></span>
 
 An **index seek** navigates an index to find a matching key range. An **index scan** reads many or all leaf pages in an index. A scan is not always bad: it can be efficient when a query needs a large share of the rows or when the table is small.
 
@@ -77,7 +73,7 @@ Check how many rows are needed and how much data the operator reads. Do not chan
 
 ---
 
-## 5. What is a table scan?
+## 5. What is a table scan? <span class="study-question-id" data-study-id="sqlo-005" aria-hidden="true"></span>
 
 A table scan reads every data page in a heap, which is a table without a clustered index. For a table with a clustered index, the similar operation is called a clustered index scan. SQL Server may choose a scan when many rows are needed or when no useful selective index exists.
 
@@ -92,7 +88,7 @@ This query asks for every employee, so reading all rows may be the right plan. A
 
 ---
 
-## 6. How do indexes improve query performance?
+## 6. How do indexes improve query performance? <span class="study-question-id" data-study-id="sqlo-006" aria-hidden="true"></span>
 
 An index stores key values in an ordered structure with references to the corresponding rows. SQL Server can use it to find filtered rows or return rows in a useful order without reading the whole table. Included columns can sometimes cover a query and avoid extra row lookups.
 
@@ -108,7 +104,7 @@ This index may help queries that filter by `DepartmentId` and return `FirstName`
 
 ---
 
-## 7. Can indexes reduce performance? Why?
+## 7. Can indexes reduce performance? Why? <span class="study-question-id" data-study-id="sqlo-007" aria-hidden="true"></span>
 
 Yes. Every additional index takes storage and must be maintained when rows are inserted, updated, or deleted. Too many or poorly chosen indexes can slow writes, increase maintenance work, and give the optimizer more choices that do not help the workload.
 
@@ -118,7 +114,7 @@ For example, an index on a column that is rarely searched may add write cost wit
 
 ---
 
-## 8. What is index fragmentation?
+## 8. What is index fragmentation? <span class="study-question-id" data-study-id="sqlo-008" aria-hidden="true"></span>
 
 Index fragmentation describes how index pages are arranged relative to their logical key order. Page splits and changes can leave pages less sequential or less full. This can affect large range scans, but a fragmentation percentage alone does not prove that maintenance will help.
 
@@ -136,7 +132,7 @@ Consider the index size, scan workload, page density, and maintenance cost befor
 
 ---
 
-## 9. How do you identify missing indexes?
+## 9. How do you identify missing indexes? <span class="study-question-id" data-study-id="sqlo-009" aria-hidden="true"></span>
 
 Use actual execution plans, Query Store, and workload measurements to find expensive queries that repeatedly filter, join, or sort on columns not well served by current indexes. SQL Server can show missing-index suggestions, but these are starting points, not instructions to apply blindly.
 
@@ -146,7 +142,7 @@ Before adding an index, check existing indexes and their leading columns. Consid
 
 ---
 
-## 10. What is a SARGable query?
+## 10. What is a SARGable query? <span class="study-question-id" data-study-id="sqlo-010" aria-hidden="true"></span>
 
 A SARGable condition is a `WHERE` condition SQL Server can use to search an index efficiently. In simple terms, keep the table column by itself on one side of the comparison. If we run a function on that column, SQL Server may have to calculate a value for many rows before it can compare them.
 
@@ -171,7 +167,7 @@ Both queries look for records created on December 27, 2026. The first gives SQL 
 
 ---
 
-## 11. Why should we avoid `SELECT *`?
+## 11. Why should we avoid `SELECT *`? <span class="study-question-id" data-study-id="sqlo-011" aria-hidden="true"></span>
 
 `SELECT *` returns every column, even when the application needs only a few. This can increase data read from disk, network traffic, memory use, and the chance of extra lookups. It also makes the result depend on the table's current column list.
 
@@ -188,7 +184,7 @@ Explicit columns make the query's needs clear and can help an index cover it. Us
 
 ---
 
-## 12. What is parameter sniffing?
+## 12. What is parameter sniffing? <span class="study-question-id" data-study-id="sqlo-012" aria-hidden="true"></span>
 
 When SQL Server compiles a parameterized query or stored procedure, it can use the current parameter values to estimate row counts and choose a plan. This is parameter sniffing. If later parameter values have very different data distributions, the cached plan may work well for one value and poorly for another.
 
@@ -198,7 +194,7 @@ First check the actual plan, parameter values, and Query Store history. Possible
 
 ---
 
-## 13. How do you optimize a stored procedure?
+## 13. How do you optimize a stored procedure? <span class="study-question-id" data-study-id="sqlo-013" aria-hidden="true"></span>
 
 Start by finding which statement is slow and measuring it with realistic parameters. Inspect its actual execution plan, reads, duration, and row estimates. Then check filters, joins, indexes, returned columns, and whether parameter values have very different data volumes.
 
@@ -208,7 +204,7 @@ Avoid unnecessary work such as reading unused columns, repeating the same query,
 
 ---
 
-## 14. How do you optimize queries involving multiple joins?
+## 14. How do you optimize queries involving multiple joins? <span class="study-question-id" data-study-id="sqlo-014" aria-hidden="true"></span>
 
 First verify each join condition and confirm that the query returns the intended number of rows; an incorrect join can multiply results. Then inspect the execution plan and row estimates. Make sure join and filter columns have suitable indexes, apply selective filters in the database, and return only needed columns.
 
@@ -218,7 +214,7 @@ SQL Server chooses join order and join algorithms based on its estimates. Avoid 
 
 ---
 
-## 15. How do you handle large datasets?
+## 15. How do you handle large datasets? <span class="study-question-id" data-study-id="sqlo-015" aria-hidden="true"></span>
 
 Do not load an entire large table into application memory when only part is needed. Filter and project in SQL, return results in pages or batches, and use an order that makes page boundaries stable. For deep paging, keyset pagination can avoid repeatedly skipping many earlier rows.
 
@@ -236,7 +232,7 @@ Use indexes that support the filter and order. Consider partitioning or archivin
 
 ---
 
-## 16. How do you avoid unnecessary database calls from an application?
+## 16. How do you avoid unnecessary database calls from an application? <span class="study-question-id" data-study-id="sqlo-016" aria-hidden="true"></span>
 
 Look for N+1 queries, repeated requests for the same data, and calls that fetch more rows than the page needs. Use a join or batch query when it is clearer, project into a response type, and cache stable data when its freshness rules allow it.
 
@@ -246,7 +242,7 @@ With EF Core, eager loading or projection can replace repeated navigation querie
 
 ---
 
-## 17. What is connection pooling?
+## 17. What is connection pooling? <span class="study-question-id" data-study-id="sqlo-017" aria-hidden="true"></span>
 
 Connection pooling reuses physical database connections across application requests instead of opening a brand-new physical connection each time. In .NET SQL clients, pooling is commonly managed by the client provider and grouped by connection string.
 
@@ -262,7 +258,7 @@ Dispose connections promptly; disposing a pooled connection usually returns it t
 
 ---
 
-## 18. How do you reduce page load time caused by database queries?
+## 18. How do you reduce page load time caused by database queries? <span class="study-question-id" data-study-id="sqlo-018" aria-hidden="true"></span>
 
 Measure the page's database calls and find which ones dominate its response time. Reduce unnecessary round trips, return only the fields and rows the page needs, use pagination for long lists, and improve slow filters or joins with suitable indexes.
 
@@ -272,7 +268,7 @@ Also check repeated calls, blocking, and whether unrelated requests are being aw
 
 ---
 
-## 19. How do you identify whether a performance issue is from the application or database?
+## 19. How do you identify whether a performance issue is from the application or database? <span class="study-question-id" data-study-id="sqlo-019" aria-hidden="true"></span>
 
 Measure the full request and its parts separately: application processing, each database call, and external service calls. Add correlated logs or traces so a slow page can be matched to its SQL. Check database duration, reads, waits, blocking, and CPU alongside application CPU, thread or connection waits, and network time.
 
@@ -282,7 +278,7 @@ If SQL execution is quick but the request remains slow, investigate application 
 
 ---
 
-## 20. Explain one real example of SQL optimization from your project.
+## 20. Explain one real example of SQL optimization from your project. <span class="study-question-id" data-study-id="sqlo-020" aria-hidden="true"></span>
 
 For example, let's say a recent-orders page took about 1.6 seconds because its procedure read many rows while filtering by customer and date. A nonclustered index on `(CustomerId, CreatedAt DESC)` with `OrderId`, `Status`, and `Total` included could support that filter and sort. Suppose the query then took about 400 milliseconds and used far fewer logical reads.
 

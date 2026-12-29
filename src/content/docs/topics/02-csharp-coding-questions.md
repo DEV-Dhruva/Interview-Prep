@@ -1,12 +1,8 @@
-﻿---
-layout: study
-study_mode: qa
+---
 title: 'C# Coding Questions'
 ---
 
- # C# Coding Questions
-
-## 1. Reverse a string without using the built-in Reverse method
+## 1. Reverse a string without using the built-in Reverse method <span class="study-question-id" data-study-id="cc-001" aria-hidden="true"></span>
 
 **Question:** Write a C# program to reverse a string without using the built-in `Reverse()` method.
 
@@ -46,7 +42,7 @@ olleH
 
 ---
 
-## 2. Find duplicate characters in a string
+## 2. Find duplicate characters in a string <span class="study-question-id" data-study-id="cc-002" aria-hidden="true"></span>
 
 **Question:** Write a program to find duplicate characters in a string.
 
@@ -90,7 +86,7 @@ m = 2
 
 ---
 
-## 3. Find the second-highest number in an array
+## 3. Find the second-highest number in an array <span class="study-question-id" data-study-id="cc-003" aria-hidden="true"></span>
 
 **Question:** Write a program to find the second-highest distinct number in an array.
 
@@ -132,7 +128,7 @@ class Program
 
 ---
 
-## 4. Find duplicate elements in an array
+## 4. Find duplicate elements in an array <span class="study-question-id" data-study-id="cc-004" aria-hidden="true"></span>
 
 **Question:** Write a program to find duplicate elements in an integer array.
 
@@ -174,7 +170,7 @@ class Program
 
 ---
 
-## 5. Check whether a string is a palindrome
+## 5. Check whether a string is a palindrome <span class="study-question-id" data-study-id="cc-005" aria-hidden="true"></span>
 
 **Question:** Write a program to check whether a string is a palindrome.
 
@@ -222,7 +218,7 @@ Palindrome
 
 ---
 
-## 6. Write a program to find prime numbers
+## 6. Write a program to find prime numbers <span class="study-question-id" data-study-id="cc-006" aria-hidden="true"></span>
 
 **Question:** Write a C# program to print prime numbers up to a given limit.
 
@@ -274,7 +270,7 @@ class Program
 
 ---
 
-## 7. Find the frequency of each character in a string
+## 7. Find the frequency of each character in a string <span class="study-question-id" data-study-id="cc-007" aria-hidden="true"></span>
 
 **Question:** Write a program to count how many times each character appears in a string.
 
@@ -317,7 +313,7 @@ o = 1
 
 ---
 
-## 8. Remove duplicate elements from a list
+## 8. Remove duplicate elements from a list <span class="study-question-id" data-study-id="cc-008" aria-hidden="true"></span>
 
 **Question:** Write a program to remove duplicate elements from a list.
 
@@ -361,7 +357,7 @@ class Program
 
 ---
 
-## 9. Swap two numbers without using a third variable
+## 9. Swap two numbers without using a third variable <span class="study-question-id" data-study-id="cc-009" aria-hidden="true"></span>
 
 **Question:** Write a program to swap two numbers without using a temporary variable.
 
@@ -406,7 +402,7 @@ b = 10
 
 ---
 
-## 10. Find the missing number in an array
+## 10. Find the missing number in an array <span class="study-question-id" data-study-id="cc-010" aria-hidden="true"></span>
 
 **Question:** An array contains numbers from 1 to N, with one number missing. Find the missing number.
 

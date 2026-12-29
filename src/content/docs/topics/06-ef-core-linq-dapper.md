@@ -1,12 +1,8 @@
 ---
-layout: study
-study_mode: qa
 title: 'Entity Framework Core, LINQ and Dapper'
 ---
 
-# Entity Framework Core, LINQ and Dapper
-
-## 1. What is Entity Framework Core?
+## 1. What is Entity Framework Core? <span class="study-question-id" data-study-id="ef-001" aria-hidden="true"></span>
 
 Entity Framework Core (EF Core) is a cross-platform ORM for .NET. It maps C# objects to relational database tables, translates LINQ queries into SQL through a database provider, and can track changes to objects.
 
@@ -22,7 +18,7 @@ For example, this query gets active customers from the database. EF Core also re
 
 ---
 
-## 2. What is an ORM?
+## 2. What is an ORM? <span class="study-question-id" data-study-id="ef-002" aria-hidden="true"></span>
 
 An ORM (object-relational mapper) maps objects and their properties to database tables and columns. It converts between C# objects and database data so we do not have to write every database operation by hand.
 
@@ -41,7 +37,7 @@ We write less database code with an ORM. We still need to check that the SQL it 
 
 ---
 
-## 3. What is the difference between EF Core and ADO.NET?
+## 3. What is the difference between EF Core and ADO.NET? <span class="study-question-id" data-study-id="ef-003" aria-hidden="true"></span>
 
 ADO.NET is a lower-level .NET data-access API: we write SQL and handle commands and results ourselves. EF Core is an ORM that maps rows to objects and adds LINQ queries, change tracking, and migrations.
 
@@ -57,7 +53,7 @@ The code above looks up a customer with EF Core. The ADO.NET version needs more 
 
 ---
 
-## 4. What is the difference between EF Core and Dapper?
+## 4. What is the difference between EF Core and Dapper? <span class="study-question-id" data-study-id="ef-004" aria-hidden="true"></span>
 
 EF Core is a full ORM with LINQ queries, change tracking, and migrations. Dapper is a micro-ORM: we write SQL, and it maps the returned rows to C# objects; it does not track changes like EF Core.
 
@@ -74,7 +70,7 @@ EF Core can be convenient for everyday data access. Dapper can be useful when we
 
 ---
 
-## 5. What is `DbContext`?
+## 5. What is `DbContext`? <span class="study-question-id" data-study-id="ef-005" aria-hidden="true"></span>
 
 DbContext is EF Core's short-lived session with the database. It provides DbSet properties, tracks entity changes, and saves them with SaveChanges; it is not thread-safe.
 
@@ -92,7 +88,7 @@ In ASP.NET Core, `AddDbContext` usually gives each web request its own context. 
 
 ---
 
-## 6. What is `DbSet`?
+## 6. What is `DbSet`? <span class="study-question-id" data-study-id="ef-006" aria-hidden="true"></span>
 
 DbSet<TEntity> represents a set of one entity type, commonly mapped to a database table. It is used to query that type and mark its objects for insert, update, or delete.
 
@@ -110,7 +106,7 @@ The `DbSet` belongs to a `DbContext`. It is how we access that type of data; it 
 
 ---
 
-## 7. What is the Code First approach?
+## 7. What is the Code First approach? <span class="study-question-id" data-study-id="ef-007" aria-hidden="true"></span>
 
 Code First starts with C# entity classes and EF Core model configuration. Migrations then create or update the database schema (the tables and columns) to match the model.
 
@@ -129,7 +125,7 @@ For example, this class can map to a `Products` table. When the class changes, w
 
 ---
 
-## 8. What is the Database First approach?
+## 8. What is the Database First approach? <span class="study-question-id" data-study-id="ef-008" aria-hidden="true"></span>
 
 Database First starts with an existing database. EF Core scaffolding reads its schema and generates a DbContext and entity classes that match the tables.
 
@@ -145,7 +141,7 @@ public sealed class Customer
 
 ---
 
-## 9. What are migrations?
+## 9. What are migrations? <span class="study-question-id" data-study-id="ef-009" aria-hidden="true"></span>
 
 EF Core migrations are versioned C# changes to the database schema. Each migration describes how to apply a model change and, when possible, how to reverse it.
 
@@ -162,7 +158,7 @@ protected override void Up(MigrationBuilder migrationBuilder)
 
 **Interview Answer:** A migration records a database schema change and provides a repeatable way to apply it.
 
-## 10. What is the difference between Add, Update, Attach, and Remove?
+## 10. What is the difference between Add, Update, Attach, and Remove? <span class="study-question-id" data-study-id="ef-010" aria-hidden="true"></span>
 
 These methods set an entity's state in the change tracker: Add marks it for insert, Update marks it for update, Attach tracks it as unchanged, and Remove marks it for delete.
 
@@ -186,7 +182,7 @@ Be careful with `Update`: it can mark every property, including related objects,
 
 ---
 
-## 11. What is Change Tracking?
+## 11. What is Change Tracking? <span class="study-question-id" data-study-id="ef-011" aria-hidden="true"></span>
 
 Change tracking is EF Core's record of an entity's state and changed properties. When SaveChanges runs, EF Core uses that record to create the needed SQL statements.
 
@@ -205,7 +201,7 @@ Tracking is useful when we plan to update data. For read-only queries, we can tu
 
 ---
 
-## 12. What is `AsNoTracking()`?
+## 12. What is `AsNoTracking()`? <span class="study-question-id" data-study-id="ef-012" aria-hidden="true"></span>
 
 AsNoTracking() tells EF Core not to add query results to the context's change tracker. The objects can still be read, but their changes are not automatically saved by that context.
 
@@ -222,7 +218,7 @@ Use it for data that we only need to read. This avoids tracking work that is not
 
 ---
 
-## 13. When should you use `AsNoTracking()`?
+## 13. When should you use `AsNoTracking()`? <span class="study-question-id" data-study-id="ef-013" aria-hidden="true"></span>
 
 Use AsNoTracking() for read-only entity queries, such as lists and reports. Leave tracking on when you plan to edit the loaded entities and save those edits through the same context.
 
@@ -240,7 +236,7 @@ If we plan to update the loaded objects and save them with this context, leave t
 
 ---
 
-## 14. What is lazy loading?
+## 14. What is lazy loading? <span class="study-question-id" data-study-id="ef-014" aria-hidden="true"></span>
 
 Lazy loading fetches a related entity or collection when code first reads its navigation property. It can issue extra queries automatically, including one query per item in a loop (the N+1 problem).
 
@@ -256,7 +252,7 @@ This can send extra queries without it being obvious. If we access the related d
 
 ---
 
-## 15. What is eager loading?
+## 15. What is eager loading? <span class="study-question-id" data-study-id="ef-015" aria-hidden="true"></span>
 
 Eager loading fetches related data as part of the original query, usually with Include() and ThenInclude(). This makes the requested relationships visible in the query.
 
@@ -273,7 +269,7 @@ For example, this loads an order together with its customer and items. Loading m
 
 ---
 
-## 16. What is explicit loading?
+## 16. What is explicit loading? <span class="study-question-id" data-study-id="ef-016" aria-hidden="true"></span>
 
 Explicit loading fetches a related navigation after the main entity has been queried. We call Load() or LoadAsync() at the point where the related data is needed.
 
@@ -291,7 +287,7 @@ Use `Collection` for a list of related objects, like posts on a blog. Use `Refer
 
 ---
 
-## 17. What are `Include()` and `ThenInclude()`?
+## 17. What are `Include()` and `ThenInclude()`? <span class="study-question-id" data-study-id="ef-017" aria-hidden="true"></span>
 
 Include() asks EF Core to load a related navigation with the main entity. ThenInclude() continues from that navigation to load another level of related data.
 
@@ -309,7 +305,7 @@ Here, EF Core loads each order's customer, items, and each item's product. If a 
 
 ---
 
-## 18. What is the difference between `FirstOrDefault()` and `SingleOrDefault()`?
+## 18. What is the difference between `FirstOrDefault()` and `SingleOrDefault()`? <span class="study-question-id" data-study-id="ef-018" aria-hidden="true"></span>
 
 FirstOrDefault() returns the first match, or the default value when there are none. SingleOrDefault() returns the only match, returns the default when none exist, and throws if more than one exists.
 
@@ -328,7 +324,7 @@ Use `FirstOrDefault` when you want one result from possibly many, such as the la
 
 ---
 
-## 19. What is the difference between `Find()` and `FirstOrDefault()`?
+## 19. What is the difference between `Find()` and `FirstOrDefault()`? <span class="study-question-id" data-study-id="ef-019" aria-hidden="true"></span>
 
 Find() looks up an entity by its primary key and checks the context's tracked entities first. FirstOrDefault() runs a query with a predicate and can search by other fields.
 
@@ -345,7 +341,7 @@ Use `Find` when searching by the primary key. Use `FirstOrDefault` when searchin
 
 ---
 
-## 20. What is LINQ?
+## 20. What is LINQ? <span class="study-question-id" data-study-id="ef-020" aria-hidden="true"></span>
 
 LINQ (Language Integrated Query) is a set of C# query operators and syntax for filtering, sorting, grouping, and selecting data from sources such as collections and EF Core.
 
@@ -363,7 +359,7 @@ This example keeps active customers, sorts them by name, and returns only their 
 
 ---
 
-## 21. What is the difference between LINQ to Objects and LINQ to Entities?
+## 21. What is the difference between LINQ to Objects and LINQ to Entities? <span class="study-question-id" data-study-id="ef-021" aria-hidden="true"></span>
 
 LINQ to Objects runs LINQ operators on data already in application memory. LINQ to Entities builds an EF Core query, and the provider translates supported operators into SQL for the database.
 
@@ -381,7 +377,7 @@ In the first example, the customers are already in memory. In the second, EF Cor
 
 ---
 
-## 22. What is deferred execution?
+## 22. What is deferred execution? <span class="study-question-id" data-study-id="ef-022" aria-hidden="true"></span>
 
 Deferred execution means a query is built now and runs later, when the results are enumerated or a terminal operator such as ToListAsync() is called.
 
@@ -401,7 +397,7 @@ We can keep adding filters or sorting before the database query runs. Running th
 
 ---
 
-## 23. What is immediate execution?
+## 23. What is immediate execution? <span class="study-question-id" data-study-id="ef-023" aria-hidden="true"></span>
 
 Immediate execution means a terminal operator runs the query and returns a result now. Examples include ToListAsync(), AnyAsync(), CountAsync(), and FirstOrDefaultAsync().
 
@@ -416,7 +412,7 @@ Use the operation that answers your question. If you only need to know whether a
 
 ---
 
-## 24. What is the difference between `Select()` and `SelectMany()`?
+## 24. What is the difference between `Select()` and `SelectMany()`? <span class="study-question-id" data-study-id="ef-024" aria-hidden="true"></span>
 
 Select() maps each source item to one result. SelectMany() maps each source item to a collection and flattens those collections into one sequence.
 
@@ -433,7 +429,7 @@ For example, `Select` gives us one item list for each order. `SelectMany` combin
 
 ---
 
-## 25. What is `GroupBy()`?
+## 25. What is `GroupBy()`? <span class="study-question-id" data-study-id="ef-025" aria-hidden="true"></span>
 
 GroupBy() puts items with the same key into groups. Each group has a key and its items; aggregate operators such as Count() and Sum() can summarize each group.
 
@@ -455,7 +451,7 @@ EF Core can run simple group totals in the database. The example returns each cu
 
 ---
 
-## 26. What is the difference between `Any()` and `Count()`?
+## 26. What is the difference between `Any()` and `Count()`? <span class="study-question-id" data-study-id="ef-026" aria-hidden="true"></span>
 
 Any() returns a Boolean showing whether at least one item matches. Count() returns the number of matching items.
 
@@ -473,7 +469,7 @@ The first query answers, "Are there any pending orders?" The second query gives 
 
 ---
 
-## 27. What is the difference between `IEnumerable` and `IQueryable`?
+## 27. What is the difference between `IEnumerable` and `IQueryable`? <span class="study-question-id" data-study-id="ef-027" aria-hidden="true"></span>
 
 IEnumerable<T> represents a sequence that .NET enumerates, commonly in application memory. IQueryable<T> holds an expression and a query provider, which can translate operators into SQL.
 
@@ -490,7 +486,7 @@ Keep the query as `IQueryable` while adding database filters. After calling `AsE
 
 ---
 
-## 28. What is Dapper?
+## 28. What is Dapper? <span class="study-question-id" data-study-id="ef-028" aria-hidden="true"></span>
 
 Dapper is a lightweight micro-ORM for .NET. It adds query and execute methods to database connections, runs SQL that we provide, and maps returned rows to C# objects.
 
@@ -506,7 +502,7 @@ The example runs SQL to get active customers. Dapper also lets us pass values as
 
 ---
 
-## 29. Why would you choose Dapper over EF Core?
+## 29. Why would you choose Dapper over EF Core? <span class="study-question-id" data-study-id="ef-029" aria-hidden="true"></span>
 
 Choose Dapper when direct SQL control is useful; it maps results but does not provide EF Core's change tracking or migrations. Choose EF Core when its LINQ, tracking, and model features fit the task.
 
@@ -528,7 +524,7 @@ Choose EF Core when you want its LINQ queries, change tracking, and migration to
 
 ---
 
-## 30. How do you execute stored procedures using Dapper?
+## 30. How do you execute stored procedures using Dapper? <span class="study-question-id" data-study-id="ef-030" aria-hidden="true"></span>
 
 With Dapper, call a query or execute method with the stored procedure name, its parameters, and CommandType.StoredProcedure. Query methods map returned rows; execute methods are for commands without rows.
 
@@ -548,7 +544,7 @@ The example calls a procedure named `GetOrdersForCustomer` and maps its returned
 
 ---
 
-## 31. How do you prevent SQL injection when using Dapper?
+## 31. How do you prevent SQL injection when using Dapper? <span class="study-question-id" data-study-id="ef-031" aria-hidden="true"></span>
 
 To prevent SQL injection with Dapper, use parameters for values instead of joining user input into SQL text. For dynamic table or column names, choose only from a fixed allowlist.
 
@@ -564,7 +560,7 @@ Never add user input directly into the SQL text. If a column name must change, c
 
 ---
 
-## 32. How do you handle transactions in EF Core?
+## 32. How do you handle transactions in EF Core? <span class="study-question-id" data-study-id="ef-032" aria-hidden="true"></span>
 
 A transaction groups database operations so they either all succeed or all roll back. EF Core wraps a single SaveChanges() in a transaction when supported; use an explicit transaction for multiple operations.
 
@@ -593,7 +589,7 @@ The example saves an order and an audit record together. If either save fails, t
 
 ---
 
-## 33. What is Unit of Work?
+## 33. What is Unit of Work? <span class="study-question-id" data-study-id="ef-033" aria-hidden="true"></span>
 
 Unit of Work is a pattern that groups related data changes and saves them together. EF Core's DbContext already tracks those changes and commits them with SaveChanges().
 
@@ -611,7 +607,7 @@ You do not always need to create a separate Unit of Work class when using EF Cor
 
 ---
 
-## 34. What is Repository Pattern?
+## 34. What is Repository Pattern? <span class="study-question-id" data-study-id="ef-034" aria-hidden="true"></span>
 
 Repository Pattern puts data-access operations behind a class or interface with methods named for the application's needs. A repository can hide query details, but should add useful behavior beyond DbSet.
 
@@ -628,7 +624,7 @@ Do not add a repository just to repeat methods that `DbSet` already has. Add one
 
 ---
 
-## 35. How do you optimize EF Core queries?
+## 35. How do you optimize EF Core queries? <span class="study-question-id" data-study-id="ef-035" aria-hidden="true"></span>
 
 To optimize EF Core queries, measure first, inspect the SQL, and return only needed rows and columns. Filter and page in the database, avoid unnecessary tracking and extra relationship queries, then check that changes improve performance.
 

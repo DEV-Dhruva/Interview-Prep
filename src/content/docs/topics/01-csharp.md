@@ -1,12 +1,8 @@
-﻿---
-layout: study
-study_mode: qa
+---
 title: 'C# Questions'
 ---
 
-# C# Questions
- 
-## 1. What is C#? What are its main features?
+## 1. What is C#? What are its main features? <span class="study-question-id" data-study-id="cs-001" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -41,7 +37,7 @@ class Program
 
 ---
 
-## 2. What is the difference between .NET Framework, .NET Core, and Modern .NET?
+## 2. What is the difference between .NET Framework, .NET Core, and Modern .NET? <span class="study-question-id" data-study-id="cs-002" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -70,7 +66,7 @@ Examples: .NET 6, .NET 7, .NET 8, .NET 9, and .NET 10.
 
 ---
 
-## 3. What is the difference between Value Types and Reference Types?
+## 3. What is the difference between Value Types and Reference Types? <span class="study-question-id" data-study-id="cs-003" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -125,7 +121,7 @@ Value types copy the actual value, whereas reference types copy the reference to
 
 ---
 
-## 4. What is the difference between var, dynamic, and object?
+## 4. What is the difference between var, dynamic, and object? <span class="study-question-id" data-study-id="cs-004" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -194,7 +190,7 @@ Console.WriteLine(number);
 
 ---
 
-## 5. What is Boxing and Unboxing?
+## 5. What is Boxing and Unboxing? <span class="study-question-id" data-study-id="cs-005" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -237,7 +233,7 @@ Console.WriteLine(result);
 
 ---
 
-## 6. What is the difference between const, readonly, and static?
+## 6. What is the difference between const, readonly, and static? <span class="study-question-id" data-study-id="cs-006" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -309,7 +305,7 @@ class Student
 
 ---
 
-## 7. What are Access Modifiers in C#?
+## 7. What are Access Modifiers in C#? <span class="study-question-id" data-study-id="cs-007" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -342,7 +338,7 @@ Access modifiers help implement encapsulation and protect data from unwanted acc
 
 ---
 
-## 8. What is the difference between public, private, protected, and internal?
+## 8. What is the difference between public, private, protected, and internal? <span class="study-question-id" data-study-id="cs-008" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -396,7 +392,7 @@ class Child : Parent
 
 ---
 
-## 9. What is the difference between an Abstract Class and an Interface?
+## 9. What is the difference between an Abstract Class and an Interface? <span class="study-question-id" data-study-id="cs-009" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -479,7 +475,7 @@ Modern C# interfaces can also have default implementations, static members, and 
 
 ---
 
-## 10. What is Method Overloading and Method Overriding?
+## 10. What is Method Overloading and Method Overriding? <span class="study-question-id" data-study-id="cs-010" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -571,7 +567,7 @@ Dog barks
 
 ---
 
-## 11. What is the difference between Compile-Time and Runtime Polymorphism?
+## 11. What is the difference between Compile-Time and Runtime Polymorphism? <span class="study-question-id" data-study-id="cs-011" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -667,7 +663,7 @@ Dog barks
 
 ---
 
-## 12. What is Inheritance? Does C# Support Multiple Inheritance?
+## 12. What is Inheritance? Does C# Support Multiple Inheritance? <span class="study-question-id" data-study-id="cs-012" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -723,8 +719,7 @@ Animal is eating
 Dog is barking
 ```
 
-### Does C# Support Multiple Inheritance?
-
+### Does C# Support Multiple Inheritance? <span class="study-question-id" data-study-id="cs-013" aria-hidden="true"></span>
 No, C# does not support multiple inheritance through classes.
 
 A class cannot inherit from more than one class directly.
@@ -764,7 +759,7 @@ C# supports single, multilevel, and hierarchical inheritance through classes, bu
 
 ---
 
-## 13. What is Encapsulation?
+## 13. What is Encapsulation? <span class="study-question-id" data-study-id="cs-014" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -835,7 +830,7 @@ This is an example of encapsulation.
 
 ---
 
-## 14. What is Abstraction?
+## 14. What is Abstraction? <span class="study-question-id" data-study-id="cs-015" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -909,7 +904,7 @@ This is an example of abstraction.
 
 ---
 
-## 15. What is the difference between virtual, override, and new?
+## 15. What is the difference between virtual, override, and new? <span class="study-question-id" data-study-id="cs-016" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -997,7 +992,7 @@ Parent Display
 
 ---
 
-## 16. What is a Sealed Class?
+## 16. What is a Sealed Class? <span class="study-question-id" data-study-id="cs-017" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1042,7 +1037,7 @@ A sealed class cannot be inherited, but we can create objects of a sealed class.
 
 ---
 
-## 17. What is a Static Class? Can We Inherit a Static Class?
+## 17. What is a Static Class? Can We Inherit a Static Class? <span class="study-question-id" data-study-id="cs-018" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1087,8 +1082,7 @@ class Program
 30
 ```
 
-### Can We Inherit a Static Class?
-
+### Can We Inherit a Static Class? <span class="study-question-id" data-study-id="cs-019" aria-hidden="true"></span>
 No, a static class cannot be inherited by another class.
 
 **Example:**
@@ -1117,7 +1111,7 @@ Examples: Math, Convert, and utility/helper classes.
 
 ---
 
-## 18. What is a Constructor? Explain Different Types of Constructors.
+## 18. What is a Constructor? Explain Different Types of Constructors. <span class="study-question-id" data-study-id="cs-020" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1343,7 +1337,7 @@ The commonly discussed constructor types are default, parameterized, copy, stati
 
 ---
 
-## 19. What is a Destructor in C#?
+## 19. What is a Destructor in C#? <span class="study-question-id" data-study-id="cs-021" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1409,7 +1403,7 @@ Destructor Called
 
 ---
 
-## 20. What is the difference between == and .Equals()?
+## 20. What is the difference between == and .Equals()? <span class="study-question-id" data-study-id="cs-022" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1549,7 +1543,7 @@ Now, two Student objects with the same Name can be considered equal using Equals
 
 ---
 
-## 21. What is the difference between String and StringBuilder?
+## 21. What is the difference between String and StringBuilder? <span class="study-question-id" data-study-id="cs-023" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1615,7 +1609,7 @@ Hello World
 
 ---
 
-## 22. Why is a String Immutable in C#?
+## 22. Why is a String Immutable in C#? <span class="study-question-id" data-study-id="cs-024" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1660,7 +1654,7 @@ String immutability means the object cannot be modified after creation. The vari
 
 ---
 
-## 23. What is the difference between ref, out, and in?
+## 23. What is the difference between ref, out, and in? <span class="study-question-id" data-study-id="cs-025" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1785,7 +1779,7 @@ class Program
 
 ---
 
-## 24. What is a Nullable Type in C#?
+## 24. What is a Nullable Type in C#? <span class="study-question-id" data-study-id="cs-026" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1872,7 +1866,7 @@ Note: Reference types can also be declared nullable using nullable reference typ
 
 ---
 
-## 25. What is Exception Handling? Explain try, catch, finally, and throw.
+## 25. What is Exception Handling? Explain try, catch, finally, and throw. <span class="study-question-id" data-study-id="cs-027" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -1983,7 +1977,7 @@ Age must be 18 or above.
 
 ---
 
-## 26. What is the difference between throw and throw ex?
+## 26. What is the difference between throw and throw ex? <span class="study-question-id" data-study-id="cs-028" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2064,7 +2058,7 @@ catch (Exception ex)
 
 ---
 
-## 27. What is Garbage Collection in .NET?
+## 27. What is Garbage Collection in .NET? <span class="study-question-id" data-study-id="cs-029" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2128,7 +2122,7 @@ Use IDisposable and Dispose() for deterministic cleanup of such resources.
 
 ---
 
-## 28. Explain the Generations in Garbage Collection.
+## 28. Explain the Generations in Garbage Collection. <span class="study-question-id" data-study-id="cs-030" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2195,7 +2189,7 @@ Note: Large objects are generally allocated on the Large Object Heap (LOH), whic
 
 ---
 
-## 29. What is IDisposable?
+## 29. What is IDisposable? <span class="study-question-id" data-study-id="cs-031" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2275,7 +2269,7 @@ IDisposable is an interface, whereas Dispose() is the method used to perform cle
 
 ---
 
-## 30. What is the difference between Dispose() and Finalize()?
+## 30. What is the difference between Dispose() and Finalize()? <span class="study-question-id" data-study-id="cs-032" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2364,7 +2358,7 @@ class Student
 
 ---
 
-## 31. What is the using statement?
+## 31. What is the using statement? <span class="study-question-id" data-study-id="cs-033" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2431,7 +2425,7 @@ The resource is disposed when execution leaves the enclosing scope.
 
 ---
 
-## 32. What are Delegates in C#?
+## 32. What are Delegates in C#? <span class="study-question-id" data-study-id="cs-034" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2540,7 +2534,7 @@ Delegates are commonly used in events, LINQ, callbacks, and asynchronous program
 
 ---
 
-## 33. What are Events? How are they different from Delegates?
+## 33. What are Events? How are they different from Delegates? <span class="study-question-id" data-study-id="cs-035" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2622,7 +2616,7 @@ An event restricts external code from directly invoking it.
 
 ---
 
-## 34. What are Lambda Expressions?
+## 34. What are Lambda Expressions? <span class="study-question-id" data-study-id="cs-036" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2715,7 +2709,7 @@ Lambda expressions are widely used in LINQ queries, Entity Framework, and collec
 
 ---
 
-## 35. What are Extension Methods?
+## 35. What are Extension Methods? <span class="study-question-id" data-study-id="cs-037" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2787,7 +2781,7 @@ If an instance method with the same signature exists, the instance method takes 
 
 ---
 
-## 36. What are Anonymous Types?
+## 36. What are Anonymous Types? <span class="study-question-id" data-study-id="cs-038" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2846,7 +2840,7 @@ Anonymous types are mainly used for temporary data representation, especially in
 
 ---
 
-## 37. What are Generics? Why do we use them?
+## 37. What are Generics? Why do we use them? <span class="study-question-id" data-study-id="cs-039" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -2965,7 +2959,7 @@ Common generic collections include:
 
 ---
 
-## 38. What is the difference between IEnumerable and IQueryable?
+## 38. What is the difference between IEnumerable and IQueryable? <span class="study-question-id" data-study-id="cs-040" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -3080,7 +3074,7 @@ Note: IQueryable does not automatically guarantee database execution. Actual beh
 
 ---
 
-## 39. What is the difference between List, Array, and Dictionary?
+## 39. What is the difference between List, Array, and Dictionary? <span class="study-question-id" data-study-id="cs-041" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -3189,7 +3183,7 @@ Array and List use indexes for accessing elements, whereas Dictionary uses keys 
 
 ---
 
-## 40. What is the difference between Task, Thread, and ThreadPool?
+## 40. What is the difference between Task, Thread, and ThreadPool? <span class="study-question-id" data-study-id="cs-042" aria-hidden="true"></span>
 
 **Answer:**
 

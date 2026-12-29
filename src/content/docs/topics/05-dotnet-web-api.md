@@ -1,12 +1,8 @@
-﻿---
-layout: study
-study_mode: qa
+---
 title: 'Web API and REST API'
 ---
 
-# Dotnet Web API and REST API
-
-## 1. What is a Web API?
+## 1. What is a Web API? <span class="study-question-id" data-study-id="api-001" aria-hidden="true"></span>
 
 A **Web API (Application Programming Interface)** allows two different applications to communicate with each other over a network, usually using HTTP or HTTPS.
 
@@ -57,7 +53,7 @@ record Product(int Id, string Name, decimal Price);
 
 ---
 
-## 2. What is REST architecture?
+## 2. What is REST architecture? <span class="study-question-id" data-study-id="api-002" aria-hidden="true"></span>
 
 **REST (Representational State Transfer)** is an architectural style used to design network-based applications and APIs.
 
@@ -85,7 +81,7 @@ REST commonly uses JSON to exchange information between client and server.
 
 ---
 
-## 3. What are the principles of REST?
+## 3. What are the principles of REST? <span class="study-question-id" data-study-id="api-003" aria-hidden="true"></span>
 
 REST has six architectural constraints.
 
@@ -136,7 +132,7 @@ The server can optionally send executable code to the client, such as JavaScript
 
 ---
 
-## 4. What is the difference between REST and SOAP?
+## 4. What is the difference between REST and SOAP? <span class="study-question-id" data-study-id="api-004" aria-hidden="true"></span>
 
 REST and SOAP are approaches used for communication between applications.
 
@@ -187,7 +183,7 @@ Response:
 
 ---
 
-## 5. What are HTTP methods?
+## 5. What are HTTP methods? <span class="study-question-id" data-study-id="api-005" aria-hidden="true"></span>
 
 HTTP methods define what operation a client wants to perform on a server resource.
 
@@ -213,7 +209,7 @@ DELETE /api/employees/10
 
 ---
 
-## 6. Explain GET, POST, PUT, PATCH, and DELETE.
+## 6. Explain GET, POST, PUT, PATCH, and DELETE. <span class="study-question-id" data-study-id="api-006" aria-hidden="true"></span>
 
 ### GET
 
@@ -369,7 +365,7 @@ app.MapDelete("/api/products/{id:int}", (int id) =>
 
 ---
 
-## 7. What is the difference between PUT and PATCH?
+## 7. What is the difference between PUT and PATCH? <span class="study-question-id" data-study-id="api-007" aria-hidden="true"></span>
 
 | PUT | PATCH |
 |---|---|
@@ -413,7 +409,7 @@ PATCH request:
 
 ---
 
-## 8. What are HTTP status codes?
+## 8. What are HTTP status codes? <span class="study-question-id" data-study-id="api-008" aria-hidden="true"></span>
 
 HTTP status codes are three-digit numbers returned by the server to indicate the result of an HTTP request.
 
@@ -429,7 +425,7 @@ There are five categories:
 
 ---
 
-## 9. Explain status codes 200, 201, 204, 400, 401, 403, 404, 409, 415, 429, and 500.
+## 9. Explain status codes 200, 201, 204, 400, 401, 403, 404, 409, 415, 429, and 500. <span class="study-question-id" data-study-id="api-009" aria-hidden="true"></span>
 
 | Code | Name | Meaning |
 |---|---|---|
@@ -484,7 +480,7 @@ return Results.StatusCode(500);
 
 ---
 
-## 10. What is the difference between 401 and 403?
+## 10. What is the difference between 401 and 403? <span class="study-question-id" data-study-id="api-010" aria-hidden="true"></span>
 
 ### 401 Unauthorized
 
@@ -510,7 +506,7 @@ A normal user tries to access an admin-only API.
 
 ---
 
-## 11. What is the difference between 200 and 201?
+## 11. What is the difference between 200 and 201? <span class="study-question-id" data-study-id="api-011" aria-hidden="true"></span>
 
 ### 200 OK
 
@@ -549,7 +545,7 @@ Location: /api/products/10
 
 ---
 
-## 12. What is content negotiation?
+## 12. What is content negotiation? <span class="study-question-id" data-study-id="api-012" aria-hidden="true"></span>
 
 Content negotiation is an HTTP mechanism that allows the client and server to agree on the response data format.
 
@@ -626,7 +622,7 @@ ASP.NET Core can select a supported output formatter based on the Accept header 
 
 ---
 
-## 13. What is serialization and deserialization?
+## 13. What is serialization and deserialization? <span class="study-question-id" data-study-id="api-013" aria-hidden="true"></span>
 
 ### Serialization
 
@@ -690,7 +686,7 @@ Console.WriteLine(deserializedProduct?.Name);
 
 ---
 
-## 14. What is JSON?
+## 14. What is JSON? <span class="study-question-id" data-study-id="api-014" aria-hidden="true"></span>
 
 **JSON (JavaScript Object Notation)** is a lightweight data-interchange format used to exchange data between applications.
 
@@ -756,7 +752,7 @@ Employee? result =
 
 ---
 
-## 15. What is a DTO?
+## 15. What is a DTO? <span class="study-question-id" data-study-id="api-015" aria-hidden="true"></span>
 
 DTO stands for **Data Transfer Object**.
 
@@ -827,7 +823,7 @@ The API returns only the properties defined in `EmployeeDto`.
 
 ---
 
-## 16. Why do we use DTOs instead of directly exposing database entities?
+## 16. Why do we use DTOs instead of directly exposing database entities? <span class="study-question-id" data-study-id="api-016" aria-hidden="true"></span>
 
 We use DTOs to separate the database structure from the API contract.
 
@@ -906,7 +902,7 @@ public class EmployeeResponseDto
 
 ---
 
-## 17. What is API versioning?
+## 17. What is API versioning? <span class="study-question-id" data-study-id="api-017" aria-hidden="true"></span>
 
 API versioning allows developers to maintain multiple versions of an API.
 
@@ -947,7 +943,7 @@ Example:
 
 ---
 
-## 18. How do you implement API versioning?
+## 18. How do you implement API versioning? <span class="study-question-id" data-study-id="api-018" aria-hidden="true"></span>
 
 ASP.NET Core supports API versioning through the `Asp.Versioning.Mvc` and `Asp.Versioning.Http` packages.
 
@@ -1049,7 +1045,7 @@ GET /api/v2/employees
 
 ---
 
-## 19. What is JWT authentication?
+## 19. What is JWT authentication? <span class="study-question-id" data-study-id="api-019" aria-hidden="true"></span>
 
 JWT stands for **JSON Web Token**.
 
@@ -1068,8 +1064,7 @@ Authorization: Bearer eyJhbGciOi...
 
 The server validates the token before allowing access to protected endpoints.
 
-### Why do we use JWT?
-
+### Why do we use JWT? <span class="study-question-id" data-study-id="api-020" aria-hidden="true"></span>
 - Stateless authentication.
 - No need to maintain traditional server-side session state.
 - Suitable for distributed applications and microservices.
@@ -1080,7 +1075,7 @@ The server validates the token before allowing access to protected endpoints.
 
 ---
 
-## 20. Explain the structure of a JWT token.
+## 20. Explain the structure of a JWT token. <span class="study-question-id" data-study-id="api-021" aria-hidden="true"></span>
 
 A JWT token consists of three parts:
 
@@ -1157,7 +1152,7 @@ Important: JWT payloads are normally Base64URL encoded, not encrypted. Anyone wh
 
 ---
 
-## 21. How does JWT authentication work?
+## 21. How does JWT authentication work? <span class="study-question-id" data-study-id="api-022" aria-hidden="true"></span>
 
 JWT authentication generally works in the following steps.
 
@@ -1283,7 +1278,7 @@ Store JWT configuration securely using configuration providers such as user secr
 
 ---
 
-## 22. Where should JWT tokens be stored?
+## 22. Where should JWT tokens be stored? <span class="study-question-id" data-study-id="api-023" aria-hidden="true"></span>
 
 JWT tokens must be stored securely on the client side.
 
@@ -1345,12 +1340,11 @@ This example illustrates cookie configuration. A production application should a
 
 ---
 
-## 23. What is refresh token authentication?
+## 23. What is refresh token authentication? <span class="study-question-id" data-study-id="api-024" aria-hidden="true"></span>
 
 A refresh token is a long-lived credential used to obtain a new access token when the existing access token expires.
 
-### Why do we need refresh tokens?
-
+### Why do we need refresh tokens? <span class="study-question-id" data-study-id="api-025" aria-hidden="true"></span>
 Access tokens usually have a short lifetime.
 
 For example:
@@ -1420,7 +1414,7 @@ The example shows the endpoint structure only. A production implementation must 
 
 ---
 
-## 24. What is role-based authorization?
+## 24. What is role-based authorization? <span class="study-question-id" data-study-id="api-026" aria-hidden="true"></span>
 
 Role-based authorization (RBAC) is an authorization mechanism that grants permissions based on the user's assigned role.
 
@@ -1482,7 +1476,7 @@ The user must belong to either Admin or Manager.
 
 ---
 
-## 25. What is policy-based authorization?
+## 25. What is policy-based authorization? <span class="study-question-id" data-study-id="api-027" aria-hidden="true"></span>
 
 Policy-based authorization is a flexible authorization mechanism that uses defined policies and requirements to control access to resources.
 
@@ -1547,14 +1541,13 @@ public IActionResult GetRestrictedData()
 
 ---
 
-## 26. How do you implement pagination in Web API?
+## 26. How do you implement pagination in Web API? <span class="study-question-id" data-study-id="api-028" aria-hidden="true"></span>
 
 Pagination is used to divide a large dataset into smaller pages.
 
 Instead of returning thousands of records in a single API response, we return a limited number of records per request.
 
-### Why do we use pagination?
-
+### Why do we use pagination? <span class="study-question-id" data-study-id="api-029" aria-hidden="true"></span>
 - Improves API performance.
 - Reduces network traffic.
 - Reduces memory consumption.
@@ -1655,7 +1648,7 @@ Take(10)
 
 ---
 
-## 27. How do you implement sorting and filtering?
+## 27. How do you implement sorting and filtering? <span class="study-question-id" data-study-id="api-030" aria-hidden="true"></span>
 
 Sorting and filtering help clients retrieve specific data in the required order.
 
@@ -1749,14 +1742,13 @@ GET /api/employees?department=IT&minSalary=30000&sortBy=salary&sortOrder=desc
 
 ---
 
-## 28. How do you handle exceptions in Web API?
+## 28. How do you handle exceptions in Web API? <span class="study-question-id" data-study-id="api-031" aria-hidden="true"></span>
 
 Exception handling is used to catch unexpected errors and return appropriate error responses instead of exposing application details to clients.
 
 ASP.NET Core supports centralized exception handling through middleware.
 
-### Why do we need exception handling?
-
+### Why do we need exception handling? <span class="study-question-id" data-study-id="api-032" aria-hidden="true"></span>
 - Prevent application crashes.
 - Return meaningful error responses.
 - Avoid exposing internal implementation details.
@@ -1859,7 +1851,7 @@ public class EmployeesController : ControllerBase
 
 ---
 
-## 29. What is Swagger/OpenAPI?
+## 29. What is Swagger/OpenAPI? <span class="study-question-id" data-study-id="api-033" aria-hidden="true"></span>
 
 **OpenAPI** is a standard specification used to describe REST APIs.
 
@@ -1938,7 +1930,7 @@ https://localhost:<port>/swagger
 
 ---
 
-## 30. How do you test APIs using Postman?
+## 30. How do you test APIs using Postman? <span class="study-question-id" data-study-id="api-034" aria-hidden="true"></span>
 
 Postman is a popular API testing tool used to send HTTP requests and inspect API responses.
 
@@ -2054,7 +2046,7 @@ Authorization: Bearer your_jwt_token
 
 ---
 
-## 31. What is idempotency?
+## 31. What is idempotency? <span class="study-question-id" data-study-id="api-035" aria-hidden="true"></span>
 
 Idempotency means that performing the same request multiple times has the same intended effect as performing it once.
 
@@ -2104,7 +2096,7 @@ The server stores the key and the result of the operation. If the same request i
 
 ---
 
-## 32. What is rate limiting?
+## 32. What is rate limiting? <span class="study-question-id" data-study-id="api-036" aria-hidden="true"></span>
 
 Rate limiting restricts the number of requests a client can send to an API within a specific time period.
 
@@ -2118,8 +2110,7 @@ If the client exceeds the limit, the API can return:
 429 Too Many Requests
 ```
 
-### Why do we use rate limiting?
-
+### Why do we use rate limiting? <span class="study-question-id" data-study-id="api-037" aria-hidden="true"></span>
 - Prevent API abuse.
 - Protect server resources.
 - Reduce excessive traffic.
@@ -2168,7 +2159,7 @@ In this example, an endpoint allows five requests per minute under the configure
 
 ---
 
-## 33. What is API throttling?
+## 33. What is API throttling? <span class="study-question-id" data-study-id="api-038" aria-hidden="true"></span>
 
 API throttling is a mechanism used to control or slow down API requests when clients exceed configured usage limits or when the server is under heavy load.
 
@@ -2224,7 +2215,7 @@ This example limits concurrent requests and queues a small number of additional 
 
 ---
 
-## 34. How do you secure third-party API integrations?
+## 34. How do you secure third-party API integrations? <span class="study-question-id" data-study-id="api-039" aria-hidden="true"></span>
 
 Third-party API integration means connecting our application with an external service.
 
@@ -2329,7 +2320,7 @@ For authenticated APIs, add the appropriate credentials securely through a token
 
 ---
 
-## 35. How do you handle API timeout and retry scenarios?
+## 35. How do you handle API timeout and retry scenarios? <span class="study-question-id" data-study-id="api-040" aria-hidden="true"></span>
 
 When calling external APIs, requests may fail due to:
 

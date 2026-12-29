@@ -1,14 +1,10 @@
 ---
-layout: study
-study_mode: qa
 title: 'Angular and TypeScript'
 ---
 
-# Angular and TypeScript
-
 The examples use current Angular standalone component style and TypeScript. They assume a small order application with an `Order` model and an application programming interface (API) service.
 
-## 1. What is Angular?
+## 1. What is Angular? <span class="study-question-id" data-study-id="ng-001" aria-hidden="true"></span>
 
 Angular is a TypeScript-based framework for building web applications. It provides features such as components, routing, forms, dependency injection, and Hypertext Transfer Protocol (HTTP) communication.
 
@@ -18,7 +14,7 @@ For example, an order application can have an `OrderListComponent` to display or
 
 ---
 
-## 2. What is the difference between Angular and AngularJS?
+## 2. What is the difference between Angular and AngularJS? <span class="study-question-id" data-study-id="ng-002" aria-hidden="true"></span>
 
 | AngularJS | Angular |
 | --- | --- |
@@ -32,7 +28,7 @@ For example, an AngularJS page may connect a controller to a view through `$scop
 
 ---
 
-## 3. What is a component?
+## 3. What is a component? <span class="study-question-id" data-study-id="ng-003" aria-hidden="true"></span>
 
 A component is a building block of an Angular user interface (UI). It contains a TypeScript class for behavior, a template for the view, and optional styles.
 
@@ -51,7 +47,7 @@ For example, an order page can use separate components for the title, filter con
 
 ---
 
-## 4. What is a module?
+## 4. What is a module? <span class="study-question-id" data-study-id="ng-004" aria-hidden="true"></span>
 
 An Angular module (NgModule) is a class decorated with `@NgModule` that groups Angular declarations and configuration, such as imports, providers, and bootstrap components. Older Angular applications commonly organize features this way. Newer Angular applications can use standalone components and do not need an NgModule for every feature.
 
@@ -61,7 +57,7 @@ For example, a legacy `OrdersModule` may declare the order list and detail compo
 
 ---
 
-## 5. What is a service?
+## 5. What is a service? <span class="study-question-id" data-study-id="ng-005" aria-hidden="true"></span>
 
 A service is a class used to hold reusable logic or data access that does not belong directly in a component's display code. Angular commonly uses services for API calls and shared application behavior.
 
@@ -82,7 +78,7 @@ For example, multiple components can use the same service to load order data ins
 
 ---
 
-## 6. What is dependency injection in Angular?
+## 6. What is dependency injection in Angular? <span class="study-question-id" data-study-id="ng-006" aria-hidden="true"></span>
 
 Dependency injection (DI) is a design pattern in which a class receives the objects it depends on instead of creating them itself. Angular's injector provides registered dependencies, such as services.
 
@@ -96,7 +92,7 @@ For example, Angular creates or finds the `OrderService` and provides it to the 
 
 ---
 
-## 7. What is data binding?
+## 7. What is data binding? <span class="study-question-id" data-study-id="ng-007" aria-hidden="true"></span>
 
 Data binding connects a component's TypeScript data or actions with its template. Angular supports interpolation, property binding, event binding, and two-way binding.
 
@@ -111,7 +107,7 @@ Here Angular displays `pageTitle`, sets the button's disabled property from `isL
 
 ---
 
-## 8. Explain one-way and two-way data binding.
+## 8. Explain one-way and two-way data binding. <span class="study-question-id" data-study-id="ng-008" aria-hidden="true"></span>
 
 One-way binding sends data in one direction: from component to template, or from a template event back to component code. Two-way binding keeps a template control and a component property in sync in both directions.
 
@@ -132,7 +128,7 @@ If the user types in the last input, `searchText` updates; if code changes `sear
 
 ---
 
-## 9. What is interpolation?
+## 9. What is interpolation? <span class="study-question-id" data-study-id="ng-009" aria-hidden="true"></span>
 
 Interpolation uses `{{ }}` in a template to display a component expression as text.
 
@@ -146,7 +142,7 @@ If `order.orderNumber` is `A-104`, Angular displays `Order number: A-104`.
 
 ---
 
-## 10. What is property binding?
+## 10. What is property binding? <span class="study-question-id" data-study-id="ng-010" aria-hidden="true"></span>
 
 Property binding sets a Document Object Model (DOM) element or child component property from a component expression. It uses square brackets.
 
@@ -160,7 +156,7 @@ When `isSaving` is `true`, Angular disables the button.
 
 ---
 
-## 11. What is event binding?
+## 11. What is event binding? <span class="study-question-id" data-study-id="ng-011" aria-hidden="true"></span>
 
 Event binding listens for an event in the template and calls component code. It uses parentheses.
 
@@ -174,7 +170,7 @@ When clicked, the button calls `openOrder` with the order's ID.
 
 ---
 
-## 12. What is `[(ngModel)]`?
+## 12. What is `[(ngModel)]`? <span class="study-question-id" data-study-id="ng-012" aria-hidden="true"></span>
 
 `[(ngModel)]` provides two-way binding for a form control in a template-driven form. It requires `FormsModule` to be imported.
 
@@ -189,7 +185,7 @@ Typing in the input changes `searchText`, and changing `searchText` in code upda
 
 ---
 
-## 13. What are Angular directives?
+## 13. What are Angular directives? <span class="study-question-id" data-study-id="ng-013" aria-hidden="true"></span>
 
 Directives are classes that add behavior to elements in an Angular template. Components are also directives with a template. Other directives change the DOM structure or an element's appearance and behavior.
 
@@ -199,7 +195,7 @@ For example, `*ngFor` repeats a row for each order, while `ngClass` can apply a 
 
 ---
 
-## 14. What is the difference between structural and attribute directives?
+## 14. What is the difference between structural and attribute directives? <span class="study-question-id" data-study-id="ng-014" aria-hidden="true"></span>
 
 | Structural directive | Attribute directive |
 | --- | --- |
@@ -213,7 +209,7 @@ For example, `*ngIf="hasOrders"` controls whether a message exists in the DOM; `
 
 ---
 
-## 15. Explain `*ngIf` and `*ngFor`.
+## 15. Explain `*ngIf` and `*ngFor`. <span class="study-question-id" data-study-id="ng-015" aria-hidden="true"></span>
 
 `*ngIf` conditionally includes a template; `*ngFor` repeats a template for items in a collection. In newer Angular versions, the built-in `@if` and `@for` control-flow syntax is also available.
 
@@ -231,7 +227,7 @@ The message appears for an empty list, and each order gets one list item.
 
 ---
 
-## 16. What are Angular lifecycle hooks?
+## 16. What are Angular lifecycle hooks? <span class="study-question-id" data-study-id="ng-016" aria-hidden="true"></span>
 
 Lifecycle hooks are methods Angular calls at specific points in a component or directive's lifetime. They let a class respond to initialization, input changes, view setup, and destruction.
 
@@ -241,7 +237,7 @@ For example, a component can load initial data in `ngOnInit` and stop a manually
 
 ---
 
-## 17. Explain `ngOnInit`, `ngOnChanges`, and `ngOnDestroy`.
+## 17. Explain `ngOnInit`, `ngOnChanges`, and `ngOnDestroy`. <span class="study-question-id" data-study-id="ng-017" aria-hidden="true"></span>
 
 | Hook | When it runs | Example use |
 | --- | --- | --- |
@@ -253,7 +249,7 @@ For example, a component can load initial data in `ngOnInit` and stop a manually
 
 ---
 
-## 18. What is RxJS?
+## 18. What is RxJS? <span class="study-question-id" data-study-id="ng-018" aria-hidden="true"></span>
 
 RxJS (Reactive Extensions for JavaScript) is a library for working with asynchronous data streams using Observables and operators. Angular uses it in areas such as `HttpClient` and reactive forms.
 
@@ -263,7 +259,7 @@ For example, an order search can use operators such as `debounceTime` and `switc
 
 ---
 
-## 19. What is an Observable?
+## 19. What is an Observable? <span class="study-question-id" data-study-id="ng-019" aria-hidden="true"></span>
 
 An Observable represents a stream of values that can arrive over time. A consumer subscribes to receive values, errors, or completion. An Observable can be lazy: work often starts when someone subscribes.
 
@@ -273,7 +269,7 @@ For example, an HTTP request Observable emits the response and then completes. A
 
 ---
 
-## 20. What is the difference between Promise and Observable?
+## 20. What is the difference between Promise and Observable? <span class="study-question-id" data-study-id="ng-020" aria-hidden="true"></span>
 
 | Promise | Observable |
 | --- | --- |
@@ -288,7 +284,7 @@ For example, a one-time configuration load can be represented by a Promise; a st
 
 ---
 
-## 21. What is the difference between Subject and BehaviorSubject?
+## 21. What is the difference between Subject and BehaviorSubject? <span class="study-question-id" data-study-id="ng-021" aria-hidden="true"></span>
 
 Both are RxJS subjects that let code emit values and let subscribers observe them. A `Subject` does not replay an earlier value to a new subscriber. A `BehaviorSubject` requires an initial value and immediately gives new subscribers its latest value.
 
@@ -303,7 +299,7 @@ A subscriber joining after this update receives `'customers'` immediately. A new
 
 ---
 
-## 22. What is the difference between `subscribe()` and `pipe()`?
+## 22. What is the difference between `subscribe()` and `pipe()`? <span class="study-question-id" data-study-id="ng-022" aria-hidden="true"></span>
 
 `pipe()` applies RxJS operators to create a transformed Observable. `subscribe()` starts listening to an Observable and handles its emitted values, errors, or completion.
 
@@ -319,7 +315,7 @@ The `pipe` section filters the stream; `subscribe` receives the resulting list. 
 
 ---
 
-## 23. What is the purpose of the async pipe?
+## 23. What is the purpose of the async pipe? <span class="study-question-id" data-study-id="ng-023" aria-hidden="true"></span>
 
 The `async` pipe subscribes to an Observable or Promise in a template, displays its latest value, and unsubscribes when the view is destroyed. It also updates the view when a new value arrives.
 
@@ -333,7 +329,7 @@ This avoids manually subscribing just to assign the result for display and then 
 
 ---
 
-## 24. What is an HTTP interceptor?
+## 24. What is an HTTP interceptor? <span class="study-question-id" data-study-id="ng-024" aria-hidden="true"></span>
 
 An HTTP interceptor is middleware for Angular `HttpClient` requests and responses. It can apply shared behavior, such as adding headers, logging, or handling common errors.
 
@@ -343,7 +339,7 @@ For example, an interceptor can add a correlation identifier (ID) header to each
 
 ---
 
-## 25. How do you attach JavaScript Object Notation (JSON) Web Tokens (JWTs) to HTTP requests?
+## 25. How do you attach JavaScript Object Notation (JSON) Web Tokens (JWTs) to HTTP requests? <span class="study-question-id" data-study-id="ng-025" aria-hidden="true"></span>
 
 An interceptor can clone an outgoing request and add an `Authorization` header when a JavaScript Object Notation (JSON) Web Token (JWT) is available and the request is going to the intended API.
 
@@ -364,7 +360,7 @@ The request is immutable, so `clone()` creates the version with the header. In a
 
 ---
 
-## 26. How do you handle API errors in Angular?
+## 26. How do you handle API errors in Angular? <span class="study-question-id" data-study-id="ng-026" aria-hidden="true"></span>
 
 Angular `HttpClient` reports failed requests through the Observable error channel, commonly as `HttpErrorResponse`. I handle errors where I can give useful context, and use an interceptor for genuinely shared behavior.
 
@@ -381,7 +377,7 @@ For example, the page can show a retry message for a temporary failure, while va
 
 ---
 
-## 27. What is lazy loading?
+## 27. What is lazy loading? <span class="study-question-id" data-study-id="ng-027" aria-hidden="true"></span>
 
 Lazy loading loads a feature's code when it is needed instead of including all feature code in the initial application load. Angular commonly lazy-loads route components or route configurations.
 
@@ -399,7 +395,7 @@ For example, users opening the dashboard first do not need to download the order
 
 ---
 
-## 28. What is routing in Angular?
+## 28. What is routing in Angular? <span class="study-question-id" data-study-id="ng-028" aria-hidden="true"></span>
 
 Routing maps Uniform Resource Locator (URL) paths to components or route configurations, allowing an Angular application to show different views without a full page reload.
 
@@ -416,7 +412,7 @@ For example, `/orders/42` can display the details component with `42` as the ord
 
 ---
 
-## 29. What is route guarding?
+## 29. What is route guarding? <span class="study-question-id" data-study-id="ng-029" aria-hidden="true"></span>
 
 A route guard is logic that helps Angular decide whether navigation to or from a route is allowed. It can check conditions such as whether a user is signed in or has a required role.
 
@@ -426,7 +422,7 @@ For example, an order administration route can redirect a user without the requi
 
 ---
 
-## 30. What is a reactive form?
+## 30. What is a reactive form? <span class="study-question-id" data-study-id="ng-030" aria-hidden="true"></span>
 
 A reactive form is a form whose model and validation rules are defined in TypeScript using classes such as `FormGroup` and `FormControl`. The template connects controls to that model.
 
@@ -442,7 +438,7 @@ For example, code can inspect `form.valid` before submitting an order or update 
 
 ---
 
-## 31. What is a template-driven form?
+## 31. What is a template-driven form? <span class="study-question-id" data-study-id="ng-031" aria-hidden="true"></span>
 
 A template-driven form defines much of its form structure and validation in the template, often using `ngModel`. Angular creates and tracks the form controls from those template declarations.
 
@@ -459,7 +455,7 @@ This is convenient for a small form with straightforward behavior. `FormsModule`
 
 ---
 
-## 32. What is the difference between FormGroup and FormControl?
+## 32. What is the difference between FormGroup and FormControl? <span class="study-question-id" data-study-id="ng-032" aria-hidden="true"></span>
 
 | `FormControl` | `FormGroup` |
 | --- | --- |
@@ -475,7 +471,7 @@ const contact = new FormGroup({ email, phone: new FormControl('') });
 
 ---
 
-## 33. How do you share data between components?
+## 33. How do you share data between components? <span class="study-question-id" data-study-id="ng-033" aria-hidden="true"></span>
 
 The best approach depends on the components' relationship. A parent can pass data down with an input and receive child events with an output. Unrelated components can use a shared service, often with an Observable or signal.
 
@@ -485,7 +481,7 @@ For example, a parent passes the selected order to an order-summary child. A too
 
 ---
 
-## 34. What is the difference between `@Input` and `@Output`?
+## 34. What is the difference between `@Input` and `@Output`? <span class="study-question-id" data-study-id="ng-034" aria-hidden="true"></span>
 
 `@Input` passes a value from a parent component to a child. `@Output` lets a child notify its parent by emitting an event. Signal inputs and the `output()` function are also available in newer Angular versions.
 
@@ -500,7 +496,7 @@ The parent can provide `orderId` and handle `selected` when the child emits an I
 
 ---
 
-## 35. What is change detection in Angular?
+## 35. What is change detection in Angular? <span class="study-question-id" data-study-id="ng-035" aria-hidden="true"></span>
 
 Change detection is how Angular checks whether component state has changed and updates the rendered view to match it. Angular runs checks in response to events and other application activity, with signals and change-detection strategies influencing when views are checked.
 
@@ -510,7 +506,7 @@ For example, when an order status changes from `Pending` to `Complete`, change d
 
 ---
 
-## 36. What is the difference between Default and OnPush change detection?
+## 36. What is the difference between Default and OnPush change detection? <span class="study-question-id" data-study-id="ng-036" aria-hidden="true"></span>
 
 | Default | `OnPush` |
 | --- | --- |
@@ -524,7 +520,7 @@ For example, replacing an order object with a new object is easier for an `OnPus
 
 ---
 
-## 37. What are standalone components?
+## 37. What are standalone components? <span class="study-question-id" data-study-id="ng-037" aria-hidden="true"></span>
 
 Standalone components can be used without being declared in an NgModule. They declare their own template dependencies through the component's `imports` and can be used directly in routes or other components.
 
@@ -544,7 +540,7 @@ Standalone components are the recommended default for new Angular development, w
 
 ---
 
-## 38. What is TypeScript?
+## 38. What is TypeScript? <span class="study-question-id" data-study-id="ng-038" aria-hidden="true"></span>
 
 TypeScript is a programming language built on JavaScript that adds static types and other tooling features. TypeScript code is compiled to JavaScript, which runs in the browser or other JavaScript environments.
 
@@ -560,7 +556,7 @@ The parameter and return types help tools catch mismatches while developing. The
 
 ---
 
-## 39. What is the difference between interface and type in TypeScript?
+## 39. What is the difference between interface and type in TypeScript? <span class="study-question-id" data-study-id="ng-039" aria-hidden="true"></span>
 
 Both can describe the shape of values, including objects. Interfaces are commonly used for object contracts and can be extended or declaration-merged. Type aliases can describe unions, intersections, primitives, tuples, and other types; they cannot be reopened through interface-style declaration merging.
 
@@ -579,7 +575,7 @@ Here an interface describes an order object, while a type alias describes a valu
 
 ---
 
-## 40. What is the difference between `let`, `const`, and `var`?
+## 40. What is the difference between `let`, `const`, and `var`? <span class="study-question-id" data-study-id="ng-040" aria-hidden="true"></span>
 
 | Keyword | Scope | Reassignment |
 | --- | --- | --- |
