@@ -1,6 +1,6 @@
 ---
 title: Design Patterns
-description: Resume-based interview questions and answers about Singleton, Factory, Strategy, and Adapter patterns.
+description: Interview questions and answers about Singleton, Factory, Strategy, and Adapter patterns.
 ---
 
 
@@ -240,7 +240,7 @@ Therefore, we should avoid using Singleton for objects that maintain request-spe
 
 ## 7. Where Did You Implement Singleton in Your Project? <span class="study-question-id" data-study-id="dp-007" aria-hidden="true"></span>
 
-**Answer (Based on My Resume):**
+**Answer:**
 
 In my project, I implemented the Singleton pattern for a plan-based feature flag system.
 
@@ -500,7 +500,7 @@ The factory decides which notification object should be created based on the req
 
 ## 12. How Did You Implement Factory Pattern in Your Notification Architecture? <span class="study-question-id" data-study-id="dp-012" aria-hidden="true"></span>
 
-**Answer (Based on My Resume):**
+**Answer:**
 
 In my project, we had a notification architecture that supported multiple notification providers, including FCM and OneSignal.
 
@@ -587,7 +587,7 @@ await notificationService.SendNotificationAsync(
 
 We also used Strategy and Adapter patterns in the notification architecture.
 
-*Note: This is a simplified interview example based on your resume. Adjust the implementation details to match your actual project.*
+*Note: This is a simplified interview example. Adjust the implementation details to match the implementation used in your project.*
 
 ---
 
@@ -832,7 +832,7 @@ The business logic inside `PaymentService` does not need to change.
 
 ## 18. How Did You Use Strategy Pattern for FCM and OneSignal? <span class="study-question-id" data-study-id="dp-018" aria-hidden="true"></span>
 
-**Answer (Based on My Resume):**
+**Answer:**
 
 In my project, we had a notification architecture that supported multiple notification providers, including Firebase Cloud Messaging (FCM) and OneSignal.
 
@@ -931,7 +931,7 @@ To use OneSignal, we simply pass `OneSignalStrategy` instead.
 - Made it easier to support multiple notification providers.
 - Improved maintainability and extensibility.
 
-*Note: This is a simplified example based on your resume. Use your actual project implementation details when explaining the architecture.*
+*Note: This is a simplified example. Use implementation details that match your project when explaining the architecture.*
 
 ---
 
@@ -1218,7 +1218,7 @@ Now our application can use the third-party payment service through its expected
 
 ## 24. How Did You Use Adapter Pattern to Integrate Notification Services? <span class="study-question-id" data-study-id="dp-024" aria-hidden="true"></span>
 
-**Answer (Based on My Resume):**
+**Answer:**
 
 In my project, we had a notification architecture that supported multiple notification providers, including Firebase Cloud Messaging (FCM) and OneSignal.
 
@@ -1367,7 +1367,7 @@ We can similarly pass `OneSignalAdapter` instead of `FcmAdapter`.
 - Reduced dependency on third-party implementations.
 - Made it easier to integrate and maintain multiple notification providers.
 
-*Note: This is a simplified interview example based on your resume. Adjust method names and implementation details according to your actual project.*
+*Note: This is a simplified interview example. Adjust method names and implementation details to match your project.*
 
 ---
 

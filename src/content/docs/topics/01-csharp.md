@@ -2959,122 +2959,7 @@ Common generic collections include:
 
 ---
 
-## 38. What is the difference between IEnumerable and IQueryable? <span class="study-question-id" data-study-id="cs-040" aria-hidden="true"></span>
-
-**Answer:**
-
-Both IEnumerable and IQueryable are interfaces used to work with collections of data in C#.
-
-However, they differ in how queries are executed and where filtering happens.
-
-### 1. IEnumerable
-
-- Belongs to the System.Collections.Generic namespace.
-- Used to work with in-memory collections.
-- LINQ operations generally execute using delegates.
-- Filtering and processing generally happen in application memory.
-- Commonly used with List, Array, and other in-memory collections.
-
-### 2. IQueryable
-
-- Belongs to the System.Linq namespace.
-- Used to build queries against queryable data sources.
-- Uses expression trees to represent queries.
-- Query providers can translate supported expressions into queries such as SQL.
-- Filtering can happen at the database level when using a suitable provider.
-
-**Difference Between IEnumerable and IQueryable:**
-
-| Feature | IEnumerable | IQueryable |
-|---|---|---|
-| Namespace | System.Collections.Generic | System.Linq |
-| Query Representation | Delegates | Expression Trees |
-| Execution | In-memory processing in typical use | Provider-dependent |
-| Data Processing | Generally application memory | Can be database-side |
-| Common Usage | Lists and arrays | Entity Framework queries |
-| Query Translation | Not normally translated to SQL | Supported by query providers |
-
-**Example Using IEnumerable:**
-
-```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-class Program
-{
-    static void Main()
-    {
-        IEnumerable<int> numbers =
-            new List<int> { 10, 20, 30, 40, 50 };
-
-        var result = numbers.Where(n => n > 20);
-
-        foreach (var number in result)
-        {
-            Console.WriteLine(number);
-        }
-    }
-}
-```
-
-**Output:**
-
-```text
-30
-40
-50
-```
-
-**Example Using IQueryable:**
-
-```csharp
-using System;
-using System.Linq;
-
-class Program
-{
-    static void Main()
-    {
-        IQueryable<int> numbers =
-            new int[] { 10, 20, 30, 40, 50 }.AsQueryable();
-
-        var result = numbers.Where(n => n > 20);
-
-        foreach (var number in result)
-        {
-            Console.WriteLine(number);
-        }
-    }
-}
-```
-
-**Output:**
-
-```text
-30
-40
-50
-```
-
-**Real-World Example Using Entity Framework:**
-
-```csharp
-IQueryable<Student> students =
-    context.Students.Where(s => s.Age > 18);
-```
-
-When executed by a suitable Entity Framework query provider, the filter can be translated into SQL and executed by the database.
-
-**Important Interview Point:**
-
-IEnumerable is commonly used for in-memory data processing, whereas IQueryable is useful when building queries that a provider can translate and execute against an external data source.
-
-Note: IQueryable does not automatically guarantee database execution. Actual behavior depends on its query provider.
-
----
-
-## 39. What is the difference between List, Array, and Dictionary? <span class="study-question-id" data-study-id="cs-041" aria-hidden="true"></span>
+## 38. What is the difference between List, Array, and Dictionary? <span class="study-question-id" data-study-id="cs-041" aria-hidden="true"></span>
 
 **Answer:**
 
@@ -3183,7 +3068,7 @@ Array and List use indexes for accessing elements, whereas Dictionary uses keys 
 
 ---
 
-## 40. What is the difference between Task, Thread, and ThreadPool? <span class="study-question-id" data-study-id="cs-042" aria-hidden="true"></span>
+## 39. What is the difference between Task, Thread, and ThreadPool? <span class="study-question-id" data-study-id="cs-042" aria-hidden="true"></span>
 
 **Answer:**
 

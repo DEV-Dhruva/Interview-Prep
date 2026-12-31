@@ -62,9 +62,8 @@ technologies and achievements listed in the resume.
 35. What are extension methods?
 36. What are anonymous types?
 37. What are generics? Why do we use them?
-38. What is the difference between `IEnumerable` and `IQueryable`?
-39. What is the difference between `List`, `Array`, and `Dictionary`?
-40. What is the difference between `Task`, `Thread`, and `ThreadPool`?
+38. What is the difference between `List`, `Array`, and `Dictionary`?
+39. What is the difference between `Task`, `Thread`, and `ThreadPool`?
 
 ### Practical coding questions
 
@@ -291,10 +290,9 @@ technologies and achievements listed in the resume.
 
 ------------------------------------------------------------------------
 
-## 7. SQL Query Optimization -- Resume-Based Questions
+## 7. SQL Query Optimization Questions
 
-1.  You mentioned optimizing stored procedures. What exactly did you
-    optimize?
+1.  What did you optimize in the stored procedures?
 2.  How do you identify a slow-running SQL query?
 3.  How do you analyze an execution plan?
 4.  What is an index seek versus an index scan?
@@ -350,7 +348,7 @@ invent performance metrics.
 24. What is an HTTP interceptor?
 25. How do you attach JWT tokens to HTTP requests?
 26. How do you handle API errors in Angular?
-27. What is lazy loading?
+27. What is lazy loading in Angular?
 28. What is routing in Angular?
 29. What is route guarding?
 30. What is a reactive form?
@@ -404,7 +402,7 @@ invent performance metrics.
 
 ------------------------------------------------------------------------
 
-## 10. Design Patterns -- Directly From Your Resume
+## 10. Design Patterns
 
 ### Singleton Pattern
 
@@ -607,17 +605,16 @@ invent performance metrics.
 17. What is a Dockerfile?
 18. What is Docker Compose?
 19. How do you containerize an ASP.NET Core application?
-20. What is CI/CD?
-21. Explain the complete CI/CD workflow.
-22. What are GitHub Actions?
-23. How do you configure GitHub Actions for a .NET application?
-24. How do you deploy code automatically after merging code?
-25. What is the difference between continuous integration and continuous
+20. Explain the complete CI/CD workflow.
+21. What are GitHub Actions?
+22. How do you configure GitHub Actions for a .NET application?
+23. How do you deploy code automatically after merging code?
+24. What is the difference between continuous integration and continuous
     deployment?
 
 ------------------------------------------------------------------------
 
-## 17. Project-Based Questions -- Most Important for Your Resume
+## 17. Project-Based Questions
 
 ### A. Enterprise application development
 
@@ -723,8 +720,7 @@ invent performance metrics.
 
 ## 19. Top 30 Questions -- Prepare These First
 
-These are the highest-priority questions based on your experience and
-resume.
+These are the highest-priority questions to prepare first.
 
 1.  Explain your current project architecture and request flow.
 2.  Tell me about yourself as a .NET Full Stack Developer.
@@ -782,7 +778,7 @@ resume.
 
 ## Final Preparation Advice
 
-For every major technology on your resume, prepare these three things:
+For every major technology in your skill set, prepare these three things:
 
 1.  **What is it, and why is it used?**
 2.  **How have you implemented it in your project?**

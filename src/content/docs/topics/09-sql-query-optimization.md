@@ -1,8 +1,8 @@
 ---
-title: 'SQL Query Optimization - Resume-Based Questions'
+title: 'SQL Query Optimization Questions'
 ---
 
-## 1. You mentioned optimizing stored procedures. What exactly did you optimize? <span class="study-question-id" data-study-id="sqlo-001" aria-hidden="true"></span>
+## 1. What did you optimize in the stored procedures? <span class="study-question-id" data-study-id="sqlo-001" aria-hidden="true"></span>
 
 For example, let's say a page loads recent orders for one customer. Its stored procedure filters by `CustomerId` and `CreatedAt`, but the plan scans many rows. A possible index for that query is:
 

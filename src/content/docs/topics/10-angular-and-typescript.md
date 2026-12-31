@@ -377,7 +377,7 @@ For example, the page can show a retry message for a temporary failure, while va
 
 ---
 
-## 27. What is lazy loading? <span class="study-question-id" data-study-id="ng-027" aria-hidden="true"></span>
+## 27. What is lazy loading in Angular? <span class="study-question-id" data-study-id="ng-027" aria-hidden="true"></span>
 
 Lazy loading loads a feature's code when it is needed instead of including all feature code in the initial application load. Angular commonly lazy-loads route components or route configurations.
 
